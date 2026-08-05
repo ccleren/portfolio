@@ -1,6 +1,8 @@
 # 🚀 Carmen Clemente — Portfolio
 
-Portfolio profesional con proyectos de **Cloud Computing**, **DevOps**, **AWS**, contenedores, automatización y despliegues escalables.
++4 años en soporte L2 de provisión, facturación y microservicios en telecomunicaciones (Vodafone, +Orange), con experiencia en análisis de logs, trazas y bases de datos en producción. Certificada AZ-900, orientada a roles de **Cloud Support Engineer** y **DevOps/SRE**.
+
+Este portfolio reúne los proyectos prácticos con los que sigo construyendo esa transición hacia Cloud y DevOps: arquitectura cloud, automatización, contenedores y despliegues.
 
 Disponible en **español e inglés**, con **modo claro y oscuro**.
 
@@ -93,11 +95,13 @@ Aplicación móvil para gestionar reservas de salas, con detección de conflicto
 └── README.md
 ```
 
-## Stack
+## 🧱 Stack
 
 HTML5 · CSS3 (custom properties, CSS Grid/Columns) · JavaScript vanilla (ES6+) — sin frameworks, sin dependencias, sin build step.
 
-## Cómo ejecutar en local
+---
+
+## 💻 Cómo ejecutar en local
 
 Al no depender de ningún build tool, basta con servir la carpeta con cualquier servidor estático:
 
@@ -109,7 +113,9 @@ npx serve .
 
 Y abrir `http://localhost:8000`.
 
-## Despliegue
+---
+
+## ☁️ Despliegue
 
 Pensado para **GitHub Pages**: al tener `index.html` en la raíz, basta con activar Pages sobre la rama `main` (Settings → Pages → Deploy from branch → `main` / `root`).
 
