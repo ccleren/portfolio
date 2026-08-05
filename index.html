@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carmen Clemente — Cloud &amp; DevOps Engineer</title>
+  <meta name="description" content="Portfolio de Carmen Clemente, Cloud & DevOps Engineer con experiencia en GCP, AWS, Azure, Kubernetes y Terraform.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────── -->
+  <nav class="nav" id="nav">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <span class="bracket">[</span>cd&nbsp;~/carmen<span class="bracket">]</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about"          class="nav-link" data-i18n="nav.about">Sobre mí</a></li>
+        <li><a href="#skills"         class="nav-link" data-i18n="nav.skills">Habilidades</a></li>
+        <li><a href="#experience"     class="nav-link" data-i18n="nav.experience">Experiencia</a></li>
+        <li><a href="#education"      class="nav-link" data-i18n="nav.education">Formación</a></li>
+        <li><a href="#projects"       class="nav-link" data-i18n="nav.projects">Proyectos</a></li>
+        <li><a href="#certifications" class="nav-link" data-i18n="nav.certs">Certificaciones</a></li>
+        <li><a href="#contact" class="nav-link nav-cta" data-i18n="nav.contact">Contacto</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button class="ctrl-btn" id="langToggle" aria-label="Switch language">EN</button>
+        <button class="ctrl-btn" id="themeToggle" aria-label="Toggle theme">
+          <!-- sun icon: shown in dark mode, click → light -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────── -->
+  <section class="hero" id="hero">
+    <canvas id="heroCanvas"></canvas>
+
+    <div class="bento-hero">
+
+      <!-- Tarjeta principal: identidad -->
+      <div class="bento-card bento-main">
+        <div class="bento-status">
+          <span class="pulse-dot pulse-dot-sm"></span>
+          SYSTEM OPERATIONAL
+        </div>
+        <p class="hero-greeting" data-i18n="hero.greeting">Hola, soy</p>
+        <h1 class="hero-name">Carmen Clemente</h1>
+        <h2 class="hero-title">
+          Cloud &amp; DevOps Engineer
+          <span class="pipe">|</span>
+          <span id="heroRole" class="hero-role">GCP · AWS · Azure</span>
+        </h2>
+        <p class="hero-desc" data-i18n="hero.desc">
+          De resolver incidencias L2 en sistemas críticos a desplegar
+          infraestructura en GCP y AWS. 4+ años construyendo resiliencia
+          en entornos con más de 30 millones de clientes.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary" data-i18n="hero.btn.projects">Ver proyectos</a>
+          <a href="#contact"  class="btn btn-outline" data-i18n="hero.btn.contact">Contactar</a>
+          <a href="Carmen_Clemente_Rentero_CV.pdf" class="btn btn-ghost" download="Carmen_Clemente_Rentero_CV.pdf">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="hero.btn.cv">Descargar CV</span>
+          </a>
+        </div>
+        <div class="bento-main-footer">
+          <div class="hero-socials">
+            <a href="https://github.com/ccleren" class="social-btn" aria-label="GitHub" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/carmen-clemente-rentero/" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="mailto:cclementerentero@gmail.com" class="social-btn" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+          <span class="bento-location">Málaga · Remote · <span class="dash-avail">● open to work</span></span>
+        </div>
+      </div>
+
+      <!-- Tarjeta terminal -->
+      <div class="bento-card bento-term">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dot dot-r"></span>
+            <span class="dot dot-y"></span>
+            <span class="dot dot-g"></span>
+            <span class="terminal-title">bash — carmen@cloud:~</span>
+          </div>
+          <div class="terminal-body">
+            <div class="t-line">
+              <span class="t-prompt">$&nbsp;</span>
+              <span id="tCmd"></span><span class="t-cursor" id="tCursor">_</span>
+            </div>
+            <div id="tOutput"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats: 4 tarjetas mini, fila 2 -->
+      <div class="bento-card bento-stat">
+        <span class="stat-val" data-target="4" data-suffix="+">4+</span>
+        <span class="stat-lbl" data-i18n="about.stat.years">Años de experiencia</span>
+      </div>
+      <div class="bento-card bento-stat">
+        <span class="stat-val" data-target="30" data-suffix="M+">30M+</span>
+        <span class="stat-lbl" data-i18n="about.stat.clients">Clientes en producción</span>
+      </div>
+      <div class="bento-card bento-stat">
+        <span class="stat-val" data-target="3" data-suffix="">3</span>
+        <span class="stat-lbl" data-i18n="about.stat.clouds">Cloud providers</span>
+      </div>
+      <div class="bento-card bento-stat">
+        <span class="stat-val" data-target="15" data-suffix="+">15+</span>
+        <span class="stat-lbl" data-i18n="about.stat.certs">Certificaciones</span>
+      </div>
+
+    </div>
+
+    <a href="#about" class="scroll-hint">
+      scroll
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
+  </section>
+
+  <!-- ─── ABOUT ─────────────────────────────────────── -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow">// about</p>
+        <h2 class="section-title" data-i18n="about.title">Sobre mí</h2>
+      </div>
+      <div class="about-text">
+        <p data-i18n-html="about.p1">
+          Más de 4 años de experiencia haciendo que los sistemas no fallen.
+          Empecé gestionando incidencias L2 en proyectos de telecomunicaciones —
+          <em>CRM, facturación, SAP, Geneva</em> — en entornos con más de
+          <strong>30 millones de clientes</strong>. Reduje las reaperturas de
+          tickets un <strong>32 %</strong> y aprendí de primera mano por qué
+          la infraestructura importa cuando el sistema falla a medianoche.
+        </p>
+        <p data-i18n-html="about.p2">
+          Hoy trabajo con <strong>Kubernetes en GCP</strong> y servicios
+          <strong>AWS</strong> en producción para MasOrange (vía Accenture),
+          construyendo la infraestructura que antes me tocaba mantener.
+          Certificada en <em>Microsoft Azure</em> (AZ-900) y con formación en ASIR
+          con matrícula de honor.
+        </p>
+        <p data-i18n="about.p3">Tecnologías con las que trabajo habitualmente:</p>
+        <ul class="tech-list">
+          <li>GCP (GKE) / AWS (S3) / Azure</li>
+          <li>Kubernetes · Docker</li>
+          <li>Terraform · Ansible</li>
+          <li>Jenkins · GitHub Actions</li>
+          <li>Remedy · SAP · Geneva</li>
+          <li>PHP · Bash · YAML</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SKILLS ────────────────────────────────────── -->
+  <section class="section section-alt" id="skills">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow">// skills</p>
+        <h2 class="section-title" data-i18n="skills.title">Habilidades</h2>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <div class="skill-cat" data-i18n="skills.cloud">☁️  Cloud</div>
+          <div class="tags">
+            <span class="tag tag-gcp">GCP</span>
+            <span class="tag">S3</span>
+            <span class="tag tag-aws">AWS</span>
+            <span class="tag">EC2</span>
+            <span class="tag tag-azure">Azure</span>
+            <span class="tag">IAM</span>
+            <span class="tag tag-k8s">GKE</span>
+            <span class="tag">VPC</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-cat" data-i18n="skills.containers">🐳  Containers &amp; Orquestación</div>
+          <div class="tags">
+            <span class="tag tag-k8s">Kubernetes</span>
+            <span class="tag">Docker</span>
+            <span class="tag tag-k8s">GKE</span>
+            <span class="tag">Helm</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-cat" data-i18n="skills.iac">🏗️  IaC &amp; Automatización</div>
+          <div class="tags">
+            <span class="tag tag-tf">Terraform</span>
+            <span class="tag">Ansible</span>
+            <span class="tag tag-aws">AWS Organizations</span>
+            <span class="tag">Bash</span>
+            <span class="tag">YAML</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-cat" data-i18n="skills.cicd">🔄  CI/CD</div>
+          <div class="tags">
+            <span class="tag">Jenkins</span>
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">HAProxy</span>
+            <span class="tag">Apache</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-cat" data-i18n="skills.systems">📋  Sistemas &amp; ITSM</div>
+          <div class="tags">
+            <span class="tag">Remedy</span>
+            <span class="tag">SAP</span>
+            <span class="tag">Geneva</span>
+            <span class="tag">RMCA</span>
+            <span class="tag">CRM L2</span>
+            <span class="tag">Linux</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-cat" data-i18n="skills.langs">💻  Lenguajes</div>
+          <div class="tags">
+            <span class="tag">PHP</span>
+            <span class="tag">Python</span>
+            <span class="tag">Bash</span>
+            <span class="tag">SQL</span>
+            <span class="tag">JSON</span>
+            <span class="tag">YAML</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EXPERIENCE ────────────────────────────────── -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow">// experience</p>
+        <h2 class="section-title" data-i18n="exp.title">Experiencia</h2>
+      </div>
+      <div class="log-feed">
+
+        <div class="log-entry fade-in">
+          <div class="log-hd">
+            <code class="log-ts">Sep 2025 — Presente</code>
+            <span class="log-pill log-pill--active" data-i18n="exp.job1.pill">● active</span>
+          </div>
+          <div class="log-body">
+            <h3 class="log-role">Packaged App Development Analyst</h3>
+            <p class="log-co">Accenture · Proyecto MasOrange · Remote/Málaga</p>
+            <ul class="log-bullets">
+              <li data-i18n-html="exp.job1.b1">Soporte L2 de microservicios para suscripciones digitales (Netflix, HBO, Disney+) sobre <strong>PostgreSQL en GCP</strong> para más de 30 M de clientes.</li>
+              <li data-i18n-html="exp.job1.b2">Diagnóstico de incidencias en producción mediante análisis de trazas de logs en GCP (conversión Java-to-JSON) e identificación de patrones de error en código.</li>
+              <li data-i18n-html="exp.job1.b3">Automatización de altas y bajas de suscripciones mediante ficheros <strong>S3 en Kubernetes/GCP</strong>, reduciendo tiempos de procesado manual.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag tag-gcp">GCP</span>
+              <span class="tag tag-k8s">Kubernetes</span>
+              <span class="tag tag-aws">AWS S3</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Remedy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="log-entry fade-in">
+          <div class="log-hd">
+            <code class="log-ts">2021 — Sep 2025</code>
+            <span class="log-pill" data-i18n="exp.job2.pill">● completed</span>
+          </div>
+          <div class="log-body">
+            <h3 class="log-role">Packaged App Development Analyst <span class="log-promo" data-i18n="exp.job2.promo">↑ ascenso Nov 2024</span></h3>
+            <p class="log-co">Accenture · Proyecto Vodafone · Remote/Málaga</p>
+            <ul class="log-bullets">
+              <li data-i18n-html="exp.job2.b1">Reducción de reaperturas de tickets un <strong>32 %</strong> mediante documentación paso a paso de soluciones y análisis de causa raíz.</li>
+              <li data-i18n-html="exp.job2.b2">Gestión de <strong>~35–60 incidencias diarias</strong> en sistemas de Provisioning, Facturación y CRM (Amdocs, SAP, Geneva, RMCA) con más de <strong>15 M de clientes</strong>.</li>
+              <li data-i18n-html="exp.job2.b3">Análisis de datos con <strong>Oracle PL/SQL</strong> y SAP para resolución de problemas de facturación; formación de nuevos compañeros mediante shadowing.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">SAP</span>
+              <span class="tag">Geneva</span>
+              <span class="tag">RMCA</span>
+              <span class="tag">CRM L2</span>
+              <span class="tag">Remedy</span>
+              <span class="tag">Oracle PL/SQL</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EDUCATION ────────────────────────────────── -->
+  <section class="section section-alt" id="education">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow">// education</p>
+        <h2 class="section-title" data-i18n="edu.title">Formación</h2>
+      </div>
+      <div class="edu-grid">
+
+        <div class="edu-card fade-in">
+          <div class="edu-year">2025 – hoy</div>
+          <div class="edu-body">
+            <h3 class="edu-title">Bootcamp Cloud Computing &amp; DevOps</h3>
+            <p class="edu-school">Blockstellar</p>
+          </div>
+        </div>
+
+        <div class="edu-card fade-in">
+          <div class="edu-year">2023 – 2025</div>
+          <div class="edu-body">
+            <h3 class="edu-title">FP Superior — Desarrollo de Aplicaciones Multiplataforma (DAM)</h3>
+            <p class="edu-school">MEDAC</p>
+          </div>
+        </div>
+
+        <div class="edu-card fade-in">
+          <div class="edu-year">2020 – 2022</div>
+          <div class="edu-body">
+            <h3 class="edu-title">FP Superior — Administración de Sistemas Informáticos en Red (ASIR)</h3>
+            <p class="edu-school">IES Politécnico Jesús Marín · <em>Matrícula de honor</em></p>
+          </div>
+        </div>
+
+        <div class="edu-card fade-in">
+          <div class="edu-year">2017 – 2020</div>
+          <div class="edu-body">
+            <h3 class="edu-title">FP Medio — Sistemas Microinformáticos y Redes (SMR)</h3>
+            <p class="edu-school">IES Oretania</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROJECTS ──────────────────────────────────── -->
+  <section class="section section-alt" id="projects">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow">// projects</p>
+        <h2 class="section-title" data-i18n="proj.title">Proyectos</h2>
+      </div>
+      <div class="bento-projects">
+
+        <article class="project-card fade-in">
+          <div class="proj-header">
+            <p class="proj-cat">INFRASTRUCTURE</p>
+            <div class="proj-links">
+              <a href="https://github.com/ccleren/aws-organizations-landing-zone" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="proj-status" data-repo="ccleren/aws-organizations-landing-zone">
+            <span class="pulse-dot"></span>
+            <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
+          </div>
+          <h3 class="proj-title" data-i18n="proj.1.title">AWS Organizations Landing Zone</h3>
+          <p class="proj-desc" data-i18n="proj.1.desc">El reto: organizar un entorno AWS multi-equipo con aislamiento real entre Dev y Prod sin perder visibilidad centralizada. Diseñé con Terraform la estructura de cuentas completa — Management, Security, Log Archive y cuentas por entorno — con SCPs que bloquean regiones no autorizadas a nivel raíz. El resultado es un baseline de seguridad aplicado por política, no por convención, con todos los logs auditables desde una única cuenta.</p>
+          <pre class="proj-diagram" data-i18n="proj.1.diagram">Management Account
+├── Security Account  (CloudTrail · GuardDuty)
+├── Log Archive       (S3 audit · immutable)
+├── Dev Account       (VPC · IAM · sandbox)
+└── Prod Account      (VPC · IAM · SCPs enforced)
+         ↑ todo provisionado con Terraform</pre>
+          <button class="diagram-link" type="button" data-img="img/AWS_Organizations_Landing_Zone.png" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
+          <div class="tags mt-auto">
+            <span class="tag tag-aws">AWS Organizations</span>
+            <span class="tag tag-tf">Terraform</span>
+            <span class="tag">S3</span>
+            <span class="tag">IAM</span>
+            <span class="tag">VPC</span>
+          </div>
+        </article>
+
+        <article class="project-card fade-in">
+          <div class="proj-header">
+            <p class="proj-cat">AUTOMATION</p>
+            <div class="proj-links">
+              <a href="https://github.com/ccleren/tienda" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="proj-status" data-repo="ccleren/tienda">
+            <span class="pulse-dot"></span>
+            <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
+          </div>
+          <h3 class="proj-title" data-i18n="proj.2.title">Pipeline CI/CD con Jenkins</h3>
+          <p class="proj-desc" data-i18n="proj.2.desc">Los despliegues manuales de una aplicación PHP eran lentos, propensos a errores y sin trazabilidad. Construí un pipeline en Jenkins con etapas de build, análisis estático, tests automatizados y despliegue con verificación post-deploy. Si la verificación falla, el rollback se ejecuta solo. Cada merge a main pasa exactamente por el mismo proceso — sin variabilidad humana.</p>
+          <pre class="proj-diagram" data-i18n="proj.2.diagram">GitHub push → main
+        │
+        ▼
+Jenkins  (build · análisis · tests · deploy)
+        │
+        ▼
+Docker Compose  (Apache · MySQL · phpMyAdmin)
+        │
+        ├─ ✓ verificación OK   → sigue en producción
+        └─ ✗ verificación FAIL → rollback automático</pre>
+          <button class="diagram-link" type="button" data-img="img/Tienda_Jenkins_Docker.png" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
+          <div class="tags mt-auto">
+            <span class="tag">Jenkins</span>
+            <span class="tag">Docker</span>
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">CI/CD</span>
+          </div>
+        </article>
+
+        <article class="project-card fade-in">
+          <div class="proj-header">
+            <p class="proj-cat">NETWORKING</p>
+            <div class="proj-links">
+              <a href="https://github.com/ccleren/haproxyweb" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="proj-status" data-repo="ccleren/haproxyweb">
+            <span class="pulse-dot"></span>
+            <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
+          </div>
+          <h3 class="proj-title" data-i18n="proj.3.title">HAProxy + Apache: Alta Disponibilidad</h3>
+          <p class="proj-desc" data-i18n="proj.3.desc">Un servidor Apache único es un punto de fallo: si cae, cae el servicio. Configuré HAProxy como balanceador delante de un cluster de servidores Apache con health checks activos y distribución round-robin. Cuando un nodo falla, el tráfico se redirige automáticamente al resto en segundos — sin intervención manual y sin que el usuario note nada.</p>
+          <pre class="proj-diagram" data-i18n="proj.3.diagram">Cliente (peticiones HTTP)
+        │
+        ▼
+   HAProxy  (health checks · round-robin)
+        │
+   ┌────┴────┐
+   ▼         ▼
+Apache 1   Apache 2
+        ↑ nodo caído → tráfico redirigido en segundos</pre>
+          <button class="diagram-link" type="button" data-img="img/HAProxy_Apache_Docker.png" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
+          <div class="tags mt-auto">
+            <span class="tag">HAProxy</span>
+            <span class="tag">Apache</span>
+            <span class="tag">Docker</span>
+            <span class="tag">HA</span>
+          </div>
+        </article>
+
+        <article class="project-card fade-in">
+          <div class="proj-header">
+            <p class="proj-cat">APPLICATION</p>
+            <div class="proj-links">
+              <a href="https://github.com/ccleren/reserva_salas_app" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="proj-status" data-repo="ccleren/reserva_salas_app">
+            <span class="pulse-dot"></span>
+            <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
+          </div>
+          <h3 class="proj-title" data-i18n="proj.4.title">Reserva de Salas</h3>
+          <p class="proj-desc" data-i18n="proj.4.desc">La gestión manual de salas generaba solapamientos y nadie tenía visibilidad real de la disponibilidad. Desarrollé una aplicación móvil en Flutter conectada a Firebase Firestore, con autenticación, panel de administración y detección de conflictos en tiempo real: si una sala ya está reservada, el sistema lo bloquea antes de confirmar gracias a los listeners en tiempo real de Firestore. Una sola interfaz centraliza todo y elimina los dobles booking.</p>
+          <pre class="proj-diagram" data-i18n="proj.4.diagram">Flutter app (Dart)
+        │
+        ▼
+   Firebase Auth
+        │
+        ▼
+   Firestore  (salas · reservas)
+        │
+        ↑ listeners en tiempo real → bloquea reservas duplicadas al instante</pre>
+          <button class="diagram-link" type="button" data-img="img/Reserva_Salas_Flutter_Firebase.png" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
+          <div class="tags mt-auto">
+            <span class="tag">Flutter</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Firestore</span>
+            <span class="tag">Dart</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CERTIFICATIONS ──────────────────────────── -->
+  <section class="section" id="certifications">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow">// certifications</p>
+        <h2 class="section-title" data-i18n="certs.title">Certificaciones</h2>
+      </div>
+      <div class="cert-groups">
+
+        <!-- Grupo 1: Cloud & Infrastructure -->
+        <div class="cert-group">
+          <div class="cert-group-hd">
+            <span class="cert-group-label">☁️ &nbsp;Cloud &amp; Infrastructure</span>
+            <span class="cert-group-line"></span>
+          </div>
+          <div class="certs-grid">
+
+            <div class="cert-card fade-in">
+              <div class="cert-badge badge-azure">AZ-900</div>
+              <div class="cert-info">
+                <h3 class="cert-name">Microsoft Azure Fundamentals</h3>
+                <p class="cert-by">Microsoft</p>
+                <p class="cert-date">Sep 2025</p>
+              </div>
+            </div>
+
+            <div class="cert-card fade-in">
+              <div class="cert-badge badge-aws">AWS</div>
+              <div class="cert-info">
+                <h3 class="cert-name">AWS Cloud Quest: Cloud Practitioner</h3>
+                <p class="cert-by">Amazon Web Services</p>
+                <p class="cert-date">Abr 2024</p>
+              </div>
+            </div>
+
+            <div class="cert-card fade-in">
+              <div class="cert-badge badge-gcp">GCP</div>
+              <div class="cert-info">
+                <h3 class="cert-name">Vertex AI Search &amp; Conversation Integration</h3>
+                <p class="cert-by">Google</p>
+                <p class="cert-date">Jun 2024</p>
+              </div>
+            </div>
+
+            <div class="cert-card fade-in">
+              <div class="cert-badge badge-gcp">AI</div>
+              <div class="cert-info">
+                <h3 class="cert-name">Generative AI and Cloud Computing</h3>
+                <p class="cert-by">DigitechFP</p>
+                <p class="cert-date">Sep 2024</p>
+              </div>
+            </div>
+
+            <div class="cert-card fade-in">
+              <div class="cert-badge badge-gcp">AI</div>
+              <div class="cert-info">
+                <h3 class="cert-name">Text Prompt Engineering</h3>
+                <p class="cert-by">Google</p>
+                <p class="cert-date">May 2024</p>
+              </div>
+            </div>
+
+            <div class="cert-card fade-in">
+              <div class="cert-badge badge-azure">NET</div>
+              <div class="cert-info">
+                <h3 class="cert-name">CCNA Routing and Switching</h3>
+                <p class="cert-by">Cisco</p>
+                <p class="cert-date">Jun 2021</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Grupo 2: DevOps & Automatización -->
+        <div class="cert-group">
+          <div class="cert-group-hd">
+            <span class="cert-group-label">⚙️ &nbsp;DevOps &amp; Automatización</span>
+            <span class="cert-group-line"></span>
+          </div>
+          <div class="certs-grid">
+
+            <div class="cert-card fade-in">
+              <div class="cert-badge badge-gcp">PY</div>
+              <div class="cert-info">
+                <h3 class="cert-name">Google IT Automation with Python</h3>
+                <p class="cert-by">Google</p>
+                <p class="cert-date">Sep 2025</p>
+              </div>
+            </div>
+
+            <div class="cert-card fade-in">
+              <div class="cert-badge badge-tf">SCR</div>
+              <div class="cert-info">
+                <h3 class="cert-name">Registered Scrum Basics™</h3>
+                <p class="cert-by">Scrum Inc.</p>
+                <p class="cert-date">Ago 2025</p>
+              </div>
+            </div>
+
+            <div class="cert-card fade-in">
+              <div class="cert-badge badge-tf">CI</div>
+              <div class="cert-info">
+                <h3 class="cert-name">Curso de Jenkins</h3>
+                <p class="cert-by">OpenWebinars</p>
+                <p class="cert-date">Abr 2022</p>
+              </div>
+            </div>
+
+            <div class="cert-card fade-in">
+              <div class="cert-badge badge-k8s">ACC</div>
+              <div class="cert-info">
+                <h3 class="cert-name">People Leadership Credential</h3>
+                <p class="cert-by">Accenture</p>
+                <p class="cert-date">May 2024</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Grupo 3: Desarrollo & Datos -->
+        <div class="cert-group">
+          <div class="cert-group-hd">
+            <span class="cert-group-label">💻 &nbsp;Desarrollo &amp; Datos</span>
+            <span class="cert-group-line"></span>
+          </div>
+          <div class="certs-grid">
+
+            <div class="cert-card fade-in">
+              <div class="cert-badge badge-k8s">PY</div>
+              <div class="cert-info">
+                <h3 class="cert-name">Intermediate Python</h3>
+                <p class="cert-by">Udacity</p>
+                <p class="cert-date">Jul 2025</p>
+              </div>
+            </div>
+
+            <div class="cert-card fade-in">
+              <div class="cert-badge badge-k8s">FL</div>
+              <div class="cert-info">
+                <h3 class="cert-name">Flutter + Firebase Integration</h3>
+                <p class="cert-by">OpenWebinars</p>
+                <p class="cert-date">May 2025</p>
+              </div>
+            </div>
+
+            <div class="cert-card fade-in">
+              <div class="cert-badge badge-tf">BI</div>
+              <div class="cert-info">
+                <h3 class="cert-name">Power BI Intermediate</h3>
+                <p class="cert-by">OpenWebinars</p>
+                <p class="cert-date">Ene 2025</p>
+              </div>
+            </div>
+
+            <div class="cert-card fade-in">
+              <div class="cert-badge badge-k8s">JS</div>
+              <div class="cert-info">
+                <h3 class="cert-name">MERN: Advanced Development</h3>
+                <p class="cert-by">Skillsoft</p>
+                <p class="cert-date">Jun 2022</p>
+              </div>
+            </div>
+
+            <div class="cert-card fade-in">
+              <div class="cert-badge badge-tf">SQL</div>
+              <div class="cert-info">
+                <h3 class="cert-name">PL/SQL Fundamentals</h3>
+                <p class="cert-by">OpenWebinars</p>
+                <p class="cert-date">Abr 2022</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ───────────────────────────────────── -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow">// contact</p>
+        <h2 class="section-title" data-i18n="contact.title">Contacto</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="contact-lead" data-i18n="contact.lead">
+            ¿Buscas una Cloud Engineer con experiencia real en producción?
+            Estoy abierta a nuevas oportunidades: roles Cloud, DevOps
+            o infraestructura full-time y remoto.
+          </p>
+          <div class="contact-items">
+            <a href="mailto:cclementerentero@gmail.com" class="contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              cclementerentero@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/carmen-clemente-rentero/" class="contact-item" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              linkedin.com/in/carmen-clemente-rentero
+            </a>
+            <a href="https://github.com/ccleren" class="contact-item" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              github.com/ccleren
+            </a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label class="form-lbl" for="name" data-i18n="contact.form.name">Nombre</label>
+            <input class="form-input" type="text" id="name" name="name"
+              data-i18n-placeholder="contact.form.name.ph" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-group">
+            <label class="form-lbl" for="email" data-i18n="contact.form.email">Email</label>
+            <input class="form-input" type="email" id="email" name="email"
+              data-i18n-placeholder="contact.form.email.ph" placeholder="tu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-lbl" for="message" data-i18n="contact.form.msg">Mensaje</label>
+            <textarea class="form-input form-textarea" id="message" name="message"
+              data-i18n-placeholder="contact.form.msg.ph" placeholder="Cuéntame sobre la oportunidad..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span data-i18n="contact.form.submit">Enviar mensaje</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy"><span data-i18n="footer.copy">Diseñado y construido por</span> <strong>Carmen Clemente</strong></p>
+      <p class="footer-right">
+        <span class="footer-status">
+          <span class="pulse-dot pulse-dot-sm"></span> All systems operational
+        </span>
+        · <a href="https://github.com/ccleren" target="_blank" rel="noopener">GitHub Pages</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ─── DIAGRAM LIGHTBOX ─────────────────────────── -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <div class="lightbox-frame">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

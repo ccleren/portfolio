@@ -1,0 +1,206 @@
+const TRANSLATIONS = {
+  es: {
+    'nav.about':      'Sobre mí',
+    'nav.skills':     'Habilidades',
+    'nav.experience': 'Experiencia',
+    'nav.education':  'Formación',
+    'nav.projects':   'Proyectos',
+    'nav.certs':      'Certificaciones',
+    'nav.contact':    'Contacto',
+
+    'hero.greeting':      'Hola, soy',
+    'hero.desc':          'De resolver incidencias L2 en sistemas críticos a desplegar infraestructura en GCP y AWS. 4+ años construyendo resiliencia en entornos con más de 30 millones de clientes.',
+    'hero.btn.projects':  'Ver proyectos',
+    'hero.btn.contact':   'Contactar',
+    'hero.btn.cv':        'Descargar CV',
+
+    'about.title':        'Sobre mí',
+    'about.p1':           'Más de 4 años de experiencia haciendo que los sistemas no fallen. Empecé gestionando incidencias L2 en proyectos de telecomunicaciones — <em>CRM, facturación, SAP, Geneva</em> — en entornos con más de <strong>30 millones de clientes</strong>. Reduje las reaperturas de tickets un <strong>32 %</strong> y aprendí de primera mano por qué la infraestructura importa cuando el sistema falla a medianoche.',
+    'about.p2':           'Hoy trabajo con <strong>Kubernetes en GCP</strong> y servicios <strong>AWS</strong> en producción para MasOrange (vía Accenture), construyendo la infraestructura que antes me tocaba mantener. Certificada en <em>Microsoft Azure</em> (AZ-900) y con formación en ASIR con matrícula de honor.',
+    'about.p3':           'Tecnologías con las que trabajo habitualmente:',
+    'about.stat.years':   'Años de experiencia',
+    'about.stat.clients': 'Clientes en producción',
+    'about.stat.certs':   'Certificaciones',
+    'about.stat.clouds':  'Cloud providers',
+
+    'skills.title':      'Habilidades',
+    'skills.cloud':      '☁️  Cloud',
+    'skills.containers': '🐳  Containers & Orquestación',
+    'skills.iac':        '🏗️  IaC & Automatización',
+    'skills.cicd':       '🔄  CI/CD',
+    'skills.systems':    '📋  Sistemas & ITSM',
+    'skills.langs':      '💻  Lenguajes',
+
+    'exp.title':      'Experiencia',
+    'exp.job1.pill':  '● active',
+    'exp.job1.b1':    'Soporte L2 de microservicios para suscripciones digitales (Netflix, HBO, Disney+) sobre <strong>PostgreSQL en GCP</strong> para más de 30 M de clientes.',
+    'exp.job1.b2':    'Diagnóstico de incidencias en producción mediante análisis de trazas de logs en GCP (conversión Java-to-JSON) e identificación de patrones de error en código.',
+    'exp.job1.b3':    'Automatización de altas y bajas de suscripciones mediante ficheros <strong>S3 en Kubernetes/GCP</strong>, reduciendo tiempos de procesado manual.',
+    'exp.job2.pill':  '● completed',
+    'exp.job2.promo': '↑ ascenso Nov 2024',
+    'exp.job2.b1':    'Reducción de reaperturas de tickets un <strong>32 %</strong> mediante documentación paso a paso de soluciones y análisis de causa raíz.',
+    'exp.job2.b2':    'Gestión de <strong>~35–60 incidencias diarias</strong> en sistemas de Provisioning, Facturación y CRM (Amdocs, SAP, Geneva, RMCA) con más de <strong>15 M de clientes</strong>.',
+    'exp.job2.b3':    'Análisis de datos con <strong>Oracle PL/SQL</strong> y SAP para resolución de problemas de facturación; formación de nuevos compañeros mediante shadowing.',
+
+    'edu.title':   'Formación',
+    'edu.b1':      '<strong>Bootcamp Cloud Computing &amp; DevOps</strong> — Blockstellar · 2025–presente',
+    'edu.b2':      '<strong>FP Superior DAM</strong> (Desarrollo de Aplicaciones Multiplataforma) — MEDAC · Sep 2023–Jun 2025',
+    'edu.b3':      '<strong>FP Superior ASIR</strong> (Administración de Sistemas Informáticos en Red) — IES Politécnico Jesús Marín · 2020–2022 · <em>Matrícula de honor</em>',
+    'edu.b4':      '<strong>FP Medio SMR</strong> (Sistemas Microinformáticos y Redes) — IES Oretania · 2017–2020',
+
+    'proj.title':   'Proyectos',
+    'proj.status.active':   'ACTIVO',
+    'proj.status.stable':   'ESTABLE',
+    'proj.status.archived': 'ARCHIVADO',
+    'proj.viewDiagram': 'Ver diagrama completo →',
+    'proj.1.title': 'AWS Organizations Landing Zone',
+    'proj.1.desc':  'El reto: organizar un entorno AWS multi-equipo con aislamiento real entre Dev y Prod sin perder visibilidad centralizada. Diseñé con Terraform la estructura de cuentas completa — Management, Security, Log Archive y cuentas por entorno — con SCPs que bloquean regiones no autorizadas a nivel raíz. El resultado es un baseline de seguridad aplicado por política, no por convención, con todos los logs auditables desde una única cuenta.',
+    'proj.1.diagram': 'Management Account\n├── Security Account  (CloudTrail · GuardDuty)\n├── Log Archive       (S3 audit · immutable)\n├── Dev Account       (VPC · IAM · sandbox)\n└── Prod Account      (VPC · IAM · SCPs enforced)\n         ↑ todo provisionado con Terraform',
+    'proj.2.title': 'Pipeline CI/CD con Jenkins',
+    'proj.2.desc':  'Los despliegues manuales de una aplicación PHP eran lentos, propensos a errores y sin trazabilidad. Construí un pipeline en Jenkins con etapas de build, análisis estático, tests automatizados y despliegue con verificación post-deploy. Si la verificación falla, el rollback se ejecuta solo. Cada merge a main pasa exactamente por el mismo proceso — sin variabilidad humana.',
+    'proj.2.diagram': 'GitHub push → main\n        │\n        ▼\nJenkins  (build · análisis · tests · deploy)\n        │\n        ▼\nDocker Compose  (Apache · MySQL · phpMyAdmin)\n        │\n        ├─ ✓ verificación OK   → sigue en producción\n        └─ ✗ verificación FAIL → rollback automático',
+    'proj.3.title': 'HAProxy + Apache: Alta Disponibilidad',
+    'proj.3.desc':  'Un servidor Apache único es un punto de fallo: si cae, cae el servicio. Configuré HAProxy como balanceador delante de un cluster de servidores Apache con health checks activos y distribución round-robin. Cuando un nodo falla, el tráfico se redirige automáticamente al resto en segundos — sin intervención manual y sin que el usuario note nada.',
+    'proj.3.diagram': 'Cliente (peticiones HTTP)\n        │\n        ▼\n   HAProxy  (health checks · round-robin)\n        │\n   ┌────┴────┐\n   ▼         ▼\nApache 1   Apache 2\n        ↑ nodo caído → tráfico redirigido en segundos',
+    'proj.4.title': 'Reserva de Salas',
+    'proj.4.desc':  'La gestión manual de salas generaba solapamientos y nadie tenía visibilidad real de la disponibilidad. Desarrollé una aplicación móvil en Flutter conectada a Firebase Firestore, con autenticación, panel de administración y detección de conflictos en tiempo real: si una sala ya está reservada, el sistema lo bloquea antes de confirmar gracias a los listeners en tiempo real de Firestore. Una sola interfaz centraliza todo y elimina los dobles booking.',
+    'proj.4.diagram': 'Flutter app (Dart)\n        │\n        ▼\n   Firebase Auth\n        │\n        ▼\n   Firestore  (salas · reservas)\n        │\n        ↑ listeners en tiempo real → bloquea reservas duplicadas al instante',
+
+    'certs.title': 'Certificaciones',
+
+    'contact.title':        'Contacto',
+    'contact.lead':         '¿Buscas una Cloud Engineer con experiencia real en producción? Estoy abierta a nuevas oportunidades: roles Cloud, DevOps o infraestructura full-time y remoto.',
+    'contact.form.name':    'Nombre',
+    'contact.form.name.ph': 'Tu nombre',
+    'contact.form.email':   'Email',
+    'contact.form.email.ph':'tu@email.com',
+    'contact.form.msg':     'Mensaje',
+    'contact.form.msg.ph':  'Cuéntame sobre la oportunidad...',
+    'contact.form.submit':  'Enviar mensaje',
+    'contact.form.sent':    '✓ Mensaje enviado',
+
+    'footer.copy': 'Diseñado y construido por',
+  },
+
+  en: {
+    'nav.about':      'About',
+    'nav.skills':     'Skills',
+    'nav.experience': 'Experience',
+    'nav.education':  'Education',
+    'nav.projects':   'Projects',
+    'nav.certs':      'Certifications',
+    'nav.contact':    'Contact',
+
+    'hero.greeting':     "Hi, I'm",
+    'hero.desc':         'From managing L2 incidents in critical telecom systems to deploying infrastructure on GCP and AWS. 4+ years building resilience in environments serving over 30 million clients.',
+    'hero.btn.projects': 'View projects',
+    'hero.btn.contact':  'Get in touch',
+    'hero.btn.cv':       'Download CV',
+
+    'about.title':        'About me',
+    'about.p1':           'Over 4 years of experience keeping systems from failing. I started managing L2 incidents on telecom projects — <em>CRM, billing, SAP, Geneva</em> — in environments with over <strong>30 million clients</strong>. I reduced ticket reopenings by <strong>32%</strong> and learned first-hand why infrastructure matters when the system fails at midnight.',
+    'about.p2':           'Today I work with <strong>Kubernetes on GCP</strong> and <strong>AWS</strong> services in production for MasOrange (via Accenture), building the infrastructure I used to maintain. Certified in <em>Microsoft Azure</em> (AZ-900), with top honours in my ASIR degree.',
+    'about.p3':           'Technologies I work with regularly:',
+    'about.stat.years':   'Years of experience',
+    'about.stat.clients': 'Clients in production',
+    'about.stat.certs':   'Certifications',
+    'about.stat.clouds':  'Cloud providers',
+
+    'skills.title':      'Skills',
+    'skills.cloud':      '☁️  Cloud',
+    'skills.containers': '🐳  Containers & Orchestration',
+    'skills.iac':        '🏗️  IaC & Automation',
+    'skills.cicd':       '🔄  CI/CD',
+    'skills.systems':    '📋  Systems & ITSM',
+    'skills.langs':      '💻  Languages',
+
+    'exp.title':      'Experience',
+    'exp.job1.pill':  '● active',
+    'exp.job1.b1':    'L2 support for digital subscription microservices (Netflix, HBO, Disney+) on <strong>PostgreSQL on GCP</strong> for over 30M clients.',
+    'exp.job1.b2':    'Production incident diagnosis through GCP log trace analysis (Java-to-JSON conversion) and production code error pattern identification.',
+    'exp.job1.b3':    'Automated subscription sign-ups and cancellations via <strong>S3 files on Kubernetes/GCP</strong>, reducing manual processing time.',
+    'exp.job2.pill':  '● completed',
+    'exp.job2.promo': '↑ promoted Nov 2024',
+    'exp.job2.b1':    'Reduced ticket reopenings by <strong>32%</strong> through step-by-step solution documentation and root cause analysis.',
+    'exp.job2.b2':    'Managed <strong>~35–60 daily incidents</strong> across Provisioning, Billing and CRM systems (Amdocs, SAP, Geneva, RMCA) for over <strong>15M clients</strong>.',
+    'exp.job2.b3':    '<strong>Oracle PL/SQL</strong> and SAP data analysis for billing issue resolution; onboarded new team members through shadowing.',
+
+    'edu.title':   'Education',
+    'edu.b1':      '<strong>Cloud Computing &amp; DevOps Bootcamp</strong> — Blockstellar · 2025–present',
+    'edu.b2':      '<strong>Higher Degree in Multiplatform App Development (DAM)</strong> — MEDAC · Sep 2023–Jun 2025',
+    'edu.b3':      '<strong>Higher Degree in Network Systems Administration (ASIR)</strong> — IES Politécnico Jesús Marín · 2020–2022 · <em>Top honours</em>',
+    'edu.b4':      '<strong>Mid-Level Degree in Microcomputer Systems &amp; Networks (SMR)</strong> — IES Oretania · 2017–2020',
+
+    'proj.title':   'Projects',
+    'proj.status.active':   'ACTIVE',
+    'proj.status.stable':   'STABLE',
+    'proj.status.archived': 'ARCHIVED',
+    'proj.viewDiagram': 'View full diagram →',
+    'proj.1.title': 'AWS Organizations Landing Zone',
+    'proj.1.desc':  'The challenge: organise a multi-team AWS environment with real isolation between Dev and Prod without losing centralised visibility. I designed the full account structure with Terraform — Management, Security, Log Archive and per-environment accounts — with SCPs blocking unauthorised regions at the root level. The result is a security baseline enforced by policy, not convention, with all logs auditable from a single account.',
+    'proj.1.diagram': 'Management Account\n├── Security Account  (CloudTrail · GuardDuty)\n├── Log Archive       (S3 audit · immutable)\n├── Dev Account       (VPC · IAM · sandbox)\n└── Prod Account      (VPC · IAM · SCPs enforced)\n         ↑ fully provisioned with Terraform',
+    'proj.2.title': 'CI/CD Pipeline with Jenkins',
+    'proj.2.desc':  'Manual deployments of a PHP application were slow, error-prone and untraceable. I built a full pipeline in Jenkins with build, static analysis, automated test and post-deploy verification stages. If verification fails, rollback runs automatically. Every merge to main goes through the exact same process — no human variability.',
+    'proj.2.diagram': 'GitHub push → main\n        │\n        ▼\nJenkins  (build · static analysis · tests · deploy)\n        │\n        ▼\nDocker Compose  (Apache · MySQL · phpMyAdmin)\n        │\n        ├─ ✓ verification OK   → stays live\n        └─ ✗ verification FAIL → automatic rollback',
+    'proj.3.title': 'HAProxy + Apache: High Availability',
+    'proj.3.desc':  'A single Apache server is a single point of failure — if it goes down, the service goes down. I set up HAProxy as a load balancer in front of an Apache cluster with active health checks and round-robin distribution. When a node fails, traffic is automatically rerouted in seconds — no manual intervention, invisible to the user.',
+    'proj.3.diagram': 'Client (HTTP requests)\n        │\n        ▼\n   HAProxy  (health checks · round-robin)\n        │\n   ┌────┴────┐\n   ▼         ▼\nApache 1   Apache 2\n        ↑ node down → traffic rerouted in seconds',
+    'proj.4.title': 'Room Booking System',
+    'proj.4.desc':  'Manual room management was generating scheduling conflicts with no real visibility into availability. I built a Flutter mobile app connected to Firebase Firestore, with user authentication, an admin panel, and real-time conflict detection: if a room is already booked, the system blocks it before confirming, powered by Firestore\'s real-time listeners. A single interface centralises everything and eliminates double bookings.',
+    'proj.4.diagram': 'Flutter app (Dart)\n        │\n        ▼\n   Firebase Auth\n        │\n        ▼\n   Firestore  (rooms · bookings)\n        │\n        ↑ real-time listeners → blocks duplicate bookings instantly',
+
+    'certs.title': 'Certifications',
+
+    'contact.title':        'Contact',
+    'contact.lead':         "Looking for a Cloud Engineer with real production experience? I'm open to new opportunities: Cloud, DevOps or infrastructure roles — full-time and remote.",
+    'contact.form.name':    'Name',
+    'contact.form.name.ph': 'Your name',
+    'contact.form.email':   'Email',
+    'contact.form.email.ph':'your@email.com',
+    'contact.form.msg':     'Message',
+    'contact.form.msg.ph':  'Tell me about the opportunity...',
+    'contact.form.submit':  'Send message',
+    'contact.form.sent':    '✓ Message sent',
+
+    'footer.copy': 'Designed and built by',
+  }
+};
+
+let currentLang = localStorage.getItem('cc-lang') || 'es';
+
+function t(key) {
+  return TRANSLATIONS[currentLang]?.[key] ?? key;
+}
+
+function applyLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('cc-lang', lang);
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = TRANSLATIONS[lang][el.dataset.i18n];
+    if (v !== undefined) el.textContent = v;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const v = TRANSLATIONS[lang][el.dataset.i18nHtml];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const v = TRANSLATIONS[lang][el.dataset.i18nPlaceholder];
+    if (v !== undefined) el.placeholder = v;
+  });
+
+  const btn = document.getElementById('langToggle');
+  if (btn) btn.textContent = lang === 'es' ? 'EN' : 'ES';
+
+  window.renderAllProjectStatuses?.();
+}
+
+window.t = t;
+
+document.addEventListener('DOMContentLoaded', () => {
+  applyLang(currentLang);
+  document.getElementById('langToggle')?.addEventListener('click', () => {
+    applyLang(currentLang === 'es' ? 'en' : 'es');
+  });
+});

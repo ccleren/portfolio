@@ -1,0 +1,402 @@
+// ============================================================
+// Utilities
+// ============================================================
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ============================================================
+// Canvas background — amber dot matrix (status board)
+// Dots form a regular grid; random ones flare and fade,
+// like pings returning on a network monitoring display.
+// ============================================================
+function initCanvas() {
+  const canvas = document.getElementById('heroCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let dots = [], raf;
+  const SPACING = 38;
+
+  function resize() {
+    canvas.width  = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    buildDots();
+  }
+
+  function buildDots() {
+    dots = [];
+    const cols = Math.ceil(canvas.width  / SPACING) + 1;
+    const rows = Math.ceil(canvas.height / SPACING) + 1;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const base = Math.random() * 0.055 + 0.01;
+        dots.push({ x: c * SPACING, y: r * SPACING, a: base, target: base, speed: Math.random() * 0.025 + 0.008 });
+      }
+    }
+  }
+
+  function frame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    dots.forEach(d => {
+      if (Math.random() < 0.0015) {
+        // Occasional flare: most stay dim, a few flash bright
+        d.target = Math.random() < 0.07
+          ? Math.random() * 0.45 + 0.30  // rare bright ping
+          : Math.random() * 0.055 + 0.008; // return to dim
+      }
+      d.a += (d.target - d.a) * d.speed;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, 1.2, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(240,163,10,${d.a})`;
+      ctx.fill();
+    });
+    raf = requestAnimationFrame(frame);
+  }
+
+  resize(); frame();
+
+  const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); resize(); frame(); });
+  ro.observe(canvas.parentElement);
+}
+
+// ============================================================
+// Terminal animation
+// ============================================================
+const SEQUENCES = [
+  {
+    cmd: 'gcloud container clusters list',
+    lines: [
+      { t: 'NAME         LOCATION    STATUS   NODES', c: 't-out' },
+      { t: 'gke-prod     europe-w1   RUNNING  6',     c: 't-ok'  },
+      { t: 'gke-staging  europe-w1   RUNNING  3',     c: 't-ok'  },
+    ]
+  },
+  {
+    cmd: 'kubectl get pods -n production',
+    lines: [
+      { t: 'NAME                   READY   STATUS    RESTARTS', c: 't-out' },
+      { t: 'api-7d6f9b-xvk2p       1/1     Running   0',        c: 't-ok'  },
+      { t: 'worker-5c8b4d-9qrtn    1/1     Running   0',        c: 't-ok'  },
+      { t: 'gateway-6fb2c-lm4wz    1/1     Running   0',        c: 't-ok'  },
+    ]
+  },
+  {
+    cmd: 'terraform plan -target=aws_organizations_account',
+    lines: [
+      { t: '  Refreshing state…',              c: 't-out' },
+      { t: '+ aws_organizations_account.dev',  c: 't-ok'  },
+      { t: '  Plan: 1 to add, 0 to destroy',   c: 't-out' },
+      { t: '✓ No breaking changes detected',   c: 't-ok'  },
+    ]
+  },
+  {
+    cmd: 'cat s3://masorange-subs/metrics.json | jq .today',
+    lines: [
+      { t: '{ "tickets_resolved": 47,',        c: 't-out' },
+      { t: '  "avg_resolution_min": 18,',       c: 't-out' },
+      { t: '  "reopen_rate_delta": "-32%" }',   c: 't-ok'  },
+    ]
+  },
+  {
+    cmd: 'az account show --query name',
+    lines: [
+      { t: '"MasOrange-Production"', c: 't-ok'  },
+      { t: '> AZ-900 certified',     c: 't-inf' },
+    ]
+  },
+];
+
+let seqIdx = 0;
+
+async function runTerminal() {
+  const cmdEl    = document.getElementById('tCmd');
+  const outputEl = document.getElementById('tOutput');
+  const cursorEl = document.getElementById('tCursor');
+  if (!cmdEl) return;
+
+  while (true) {
+    const seq = SEQUENCES[seqIdx % SEQUENCES.length];
+    seqIdx++;
+
+    // Type command
+    for (const ch of seq.cmd) {
+      cmdEl.textContent += ch;
+      await sleep(62);
+    }
+    cursorEl.style.display = 'none';
+    await sleep(380);
+
+    // Output lines
+    for (const { t, c } of seq.lines) {
+      await sleep(160);
+      const div = document.createElement('div');
+      div.className = c;
+      div.textContent = t;
+      outputEl.appendChild(div);
+    }
+
+    await sleep(2800);
+
+    // Fade & clear
+    outputEl.style.transition = 'opacity .35s';
+    outputEl.style.opacity = '0';
+    await sleep(360);
+    cmdEl.textContent = '';
+    outputEl.innerHTML = '';
+    outputEl.style.opacity = '1';
+    cursorEl.style.display = 'inline';
+    await sleep(500);
+  }
+}
+
+// ============================================================
+// Hero role rotator
+// ============================================================
+const ROLES = ['Cloud Engineer', 'GCP · Kubernetes', 'Terraform · IaC', 'CI/CD · Jenkins', 'Azure · AZ-900', 'AWS · S3 · Orgs'];
+let roleIdx = 0;
+
+async function rotateRole() {
+  const el = document.getElementById('heroRole');
+  if (!el) return;
+  while (true) {
+    await sleep(3200);
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(-7px)';
+    await sleep(300);
+    roleIdx = (roleIdx + 1) % ROLES.length;
+    el.textContent = ROLES[roleIdx];
+    el.style.opacity = '1';
+    el.style.transform = 'none';
+  }
+}
+
+// ============================================================
+// Navigation
+// ============================================================
+function initNav() {
+  const nav    = document.getElementById('nav');
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  }, { passive: true });
+
+  toggle?.addEventListener('click', () => links.classList.toggle('open'));
+  links?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+}
+
+// ============================================================
+// Scroll-reveal (fade-in)
+// ============================================================
+function initReveal() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+}
+
+// ============================================================
+// Counter animation
+// ============================================================
+function initCounters() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el     = e.target;
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix ?? '+';
+      const dur    = 1400;
+      const step   = target / (dur / 16);
+      let cur = 0;
+      const tick = () => {
+        cur = Math.min(cur + step, target);
+        el.textContent = Math.floor(cur) + (cur >= target ? suffix : '');
+        if (cur < target) requestAnimationFrame(tick);
+      };
+      tick();
+      io.unobserve(el);
+    });
+  }, { threshold: .5 });
+
+  document.querySelectorAll('.stat-val[data-target]').forEach(el => io.observe(el));
+}
+
+// ============================================================
+// Theme toggle
+// ============================================================
+function initTheme() {
+  const saved = localStorage.getItem('cc-theme') || 'dark';
+  document.documentElement.dataset.theme = saved;
+  updateThemeIcon(saved);
+
+  document.getElementById('themeToggle')?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('cc-theme', next);
+    updateThemeIcon(next);
+  });
+}
+
+function updateThemeIcon(theme) {
+  const btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  if (theme === 'dark') {
+    btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>`;
+  } else {
+    btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+    </svg>`;
+  }
+}
+
+// ============================================================
+// Contact form (demo feedback)
+// ============================================================
+function initForm() {
+  const form = document.getElementById('contactForm');
+  if (!form) return;
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn  = form.querySelector('button[type="submit"]');
+    const span = btn.querySelector('[data-i18n]');
+    const orig = span ? span.textContent : btn.innerHTML;
+    if (span) span.textContent = (window.t?.('contact.form.sent')) || '✓ Mensaje enviado';
+    else btn.innerHTML = '✓ Enviado';
+    btn.disabled = true;
+    await sleep(3000);
+    if (span) span.textContent = orig;
+    else btn.innerHTML = orig;
+    btn.disabled = false;
+    form.reset();
+  });
+}
+
+// ============================================================
+// Skill bars — animate on scroll into view
+// ============================================================
+function initSkillBars() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll('.metric-fill').forEach(bar => bar.classList.add('animated'));
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.metrics-panel').forEach(el => io.observe(el));
+}
+
+// ============================================================
+// Diagram lightbox — full architecture image behind the ASCII diagram
+// ============================================================
+function initDiagramLightbox() {
+  const box   = document.getElementById('lightbox');
+  const img   = document.getElementById('lightboxImg');
+  const close = document.getElementById('lightboxClose');
+  if (!box) return;
+
+  function open(src, alt) {
+    img.src = src;
+    img.alt = alt;
+    box.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function shut() {
+    box.hidden = true;
+    img.src = '';
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.diagram-link[data-img]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const title = btn.closest('.project-card')?.querySelector('.proj-title')?.textContent ?? '';
+      open(btn.dataset.img, title);
+    });
+  });
+
+  close.addEventListener('click', shut);
+  box.addEventListener('click', e => { if (e.target === box) shut(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) shut(); });
+}
+
+// ============================================================
+// Project status — live from GitHub API
+// Classifies each project as active / stable / archived based on
+// the repo's `archived` flag and how long ago it was last pushed to.
+// Cached in localStorage to stay well under GitHub's unauth rate limit.
+// ============================================================
+const GH_STATUS_TTL_MS   = 60 * 60 * 1000; // 1h
+const GH_ACTIVE_WINDOW_D = 60;              // days since last push to count as "active"
+
+async function fetchRepoStatus(repo) {
+  const cacheKey = `gh-status:${repo}`;
+  const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+  if (cached && Date.now() - cached.ts < GH_STATUS_TTL_MS) return cached.data;
+
+  const res = await fetch(`https://api.github.com/repos/${repo}`);
+  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+  const json = await res.json();
+  const data = { archived: json.archived, pushedAt: json.pushed_at };
+  localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data }));
+  return data;
+}
+
+function classifyRepoStatus({ archived, pushedAt }) {
+  if (archived) return 'archived';
+  const days = (Date.now() - new Date(pushedAt).getTime()) / 86400000;
+  return days <= GH_ACTIVE_WINDOW_D ? 'active' : 'stable';
+}
+
+function renderProjectStatus(el) {
+  const status = el.dataset.ghStatus;
+  if (!status) return;
+  el.classList.toggle('is-stable', status === 'stable');
+  el.classList.toggle('is-archived', status === 'archived');
+  const label = el.querySelector('.proj-status-label');
+  if (label) label.textContent = window.t?.(`proj.status.${status}`) ?? label.textContent;
+}
+
+function renderAllProjectStatuses() {
+  document.querySelectorAll('.proj-status[data-gh-status]').forEach(renderProjectStatus);
+}
+window.renderAllProjectStatuses = renderAllProjectStatuses;
+
+async function initProjectStatus() {
+  const nodes = document.querySelectorAll('.proj-status[data-repo]');
+  await Promise.all([...nodes].map(async el => {
+    try {
+      const data = await fetchRepoStatus(el.dataset.repo);
+      const status = classifyRepoStatus(data);
+      el.dataset.ghStatus = status;
+      const dot = el.querySelector('.pulse-dot');
+      dot.classList.toggle('dot-stable', status === 'stable');
+      dot.classList.toggle('dot-archived', status === 'archived');
+      renderProjectStatus(el);
+    } catch {
+      // Rate-limited or offline: leave the static fallback already in the HTML.
+    }
+  }));
+}
+
+// ============================================================
+// Boot
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  initCanvas();
+  initNav();
+  initReveal();
+  initCounters();
+  initForm();
+  initSkillBars();
+  initDiagramLightbox();
+  initProjectStatus();
+  runTerminal();
+  rotateRole();
+});
