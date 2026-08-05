@@ -1,23 +1,84 @@
-# Carmen Clemente — Portfolio
+# 🚀 Carmen Clemente — Portfolio
 
-Portfolio personal de **Carmen Clemente**, Cloud & DevOps Engineer. Sitio estático, sin frameworks ni build step, con estética de terminal.
+Portfolio profesional con proyectos de **Cloud Computing**, **DevOps**, **AWS**, contenedores, automatización y despliegues escalables.
 
-🔗 Demo: `https://ccleren.github.io/portfolio/` *(ajustar según el nombre real del repo)*
+Disponible en **español e inglés**, con **modo claro y oscuro**.
 
-## Características
+🔗 **Portfolio online:** [ccleren.github.io/portfolio](https://ccleren.github.io/portfolio/)
 
-- Diseño "terminal" con tema oscuro/claro (persistido en `localStorage`)
-- Internacionalización ES/EN sin dependencias (`js/i18n.js`)
-- Sección de proyectos con estado en vivo vía GitHub API (activo / estable / archivado, según la actividad real del repo)
-- Diagramas de arquitectura en ASCII con imagen ampliada en un lightbox
-- Fondo animado en `<canvas>` y terminal simulada con comandos reales
-- Descarga directa del CV en PDF
+---
 
-## Stack
+## 👩‍💻 Sobre este portfolio
 
-HTML5 · CSS3 (custom properties, CSS Grid/Columns) · JavaScript vanilla (ES6+) — sin frameworks, sin dependencias, sin build step.
+Reúne proyectos prácticos orientados a arquitectura cloud, automatización, despliegue de servicios, contenedores y buenas prácticas DevOps, junto con mi trayectoria profesional y formación.
 
-## Estructura
+Incluye:
+
+- **Sobre mí** — presentación y enfoque profesional.
+- **Experiencia** — trayectoria en Accenture (cuentas Vodafone y MasOrange).
+- **Formación** — estudios y certificaciones (AWS, Azure, Google, Scrum, entre otras).
+- **Proyectos** — casos prácticos de arquitectura cloud y DevOps, con estado en vivo tomado de GitHub.
+- **Contacto** — email, LinkedIn y GitHub.
+
+---
+
+## 📌 Proyectos destacados
+
+### 🏢 AWS Organizations Landing Zone
+
+Arquitectura multi-cuenta empresarial con AWS Organizations, aislamiento real entre Dev y Prod, SCPs y logs centralizados.
+
+**Tecnologías:** AWS Organizations, Terraform, S3, IAM, VPC.
+
+---
+
+### 🔁 Pipeline Jenkins para aplicación PHP dockerizada
+
+Aplicación PHP desplegada con Docker Compose, Apache, MySQL y phpMyAdmin, con pipeline de Jenkins (build, análisis, tests, deploy con rollback automático).
+
+**Tecnologías:** Jenkins, Docker, PHP, MySQL, CI/CD.
+
+---
+
+### ⚖️ Balanceo web con HAProxy y Apache
+
+Balanceador HAProxy delante de un cluster Apache en Docker, con health checks activos y failover automático en segundos.
+
+**Tecnologías:** HAProxy, Apache, Docker, HA.
+
+---
+
+### 📱 Reserva de Salas con Flutter y Firebase
+
+Aplicación móvil para gestionar reservas de salas, con detección de conflictos en tiempo real vía listeners de Firestore.
+
+**Tecnologías:** Flutter, Firebase, Firestore, Dart.
+
+---
+
+## 🛠️ Tecnologías utilizadas
+
+**Cloud:** AWS · GCP · Azure
+**Containers & Orquestación:** Docker · Kubernetes · GKE · Helm
+**IaC & Automatización:** Terraform · Ansible · Bash
+**CI/CD:** Jenkins · GitHub Actions
+**Sistemas & ITSM:** Linux · SAP · Remedy · Geneva
+**Lenguajes:** PHP · Python · Bash · SQL · Dart
+
+---
+
+## ✨ Funcionalidades del sitio
+
+- 🌗 **Modo claro / oscuro**, con preferencia guardada en el navegador.
+- 🌐 **Español / inglés**, con traducción completa de la interfaz y los proyectos.
+- 📡 **Estado de proyectos en vivo**: cada card consulta la API de GitHub y muestra si el repo está activo, estable o archivado según su actividad real.
+- 🖼️ **Diagramas de arquitectura** en ASCII por proyecto, con imagen ampliada en un lightbox.
+- 📄 **Descarga directa del CV** en PDF.
+- 📱 Diseño responsive, adaptado a móvil, tablet y escritorio.
+
+---
+
+## 📁 Estructura del proyecto
 
 ```
 .
@@ -25,11 +86,16 @@ HTML5 · CSS3 (custom properties, CSS Grid/Columns) · JavaScript vanilla (ES6+)
 ├── css/
 │   └── style.css
 ├── js/
-│   ├── main.js         # interacciones, animaciones, estado de proyectos vía GitHub API
-│   └── i18n.js          # traducciones ES/EN
+│   ├── main.js          # interacciones, animaciones, estado de proyectos vía GitHub API
+│   └── i18n.js          # diccionario de traducciones ES/EN
 ├── img/                  # diagramas de arquitectura de cada proyecto
-└── Carmen_Clemente_Rentero_CV.pdf
+├── Carmen_Clemente_Rentero_CV.pdf
+└── README.md
 ```
+
+## Stack
+
+HTML5 · CSS3 (custom properties, CSS Grid/Columns) · JavaScript vanilla (ES6+) — sin frameworks, sin dependencias, sin build step.
 
 ## Cómo ejecutar en local
 
@@ -47,6 +113,10 @@ Y abrir `http://localhost:8000`.
 
 Pensado para **GitHub Pages**: al tener `index.html` en la raíz, basta con activar Pages sobre la rama `main` (Settings → Pages → Deploy from branch → `main` / `root`).
 
-## Contacto
+---
 
-[LinkedIn](https://www.linkedin.com/in/carmen-clemente-rentero/) · [GitHub](https://github.com/ccleren) · [Email](mailto:cclementerentero@gmail.com)
+## 📫 Contacto
+
+- Email: [cclementerentero@gmail.com](mailto:cclementerentero@gmail.com)
+- GitHub: [ccleren](https://github.com/ccleren)
+- LinkedIn: [Carmen Clemente Rentero](https://www.linkedin.com/in/carmen-clemente-rentero/)
