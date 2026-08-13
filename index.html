@@ -31,6 +31,9 @@
         <li><a href="#contact" class="nav-link nav-cta" data-i18n="nav.contact">Contacto</a></li>
       </ul>
       <div class="nav-controls">
+        <button class="ctrl-btn cmdk-trigger" id="cmdkTrigger" aria-label="Open command palette" title="/">
+          <span class="bracket">&gt;</span>_
+        </button>
         <button class="ctrl-btn" id="langToggle" aria-label="Switch language">EN</button>
         <button class="ctrl-btn" id="themeToggle" aria-label="Toggle theme">
           <!-- sun icon: shown in dark mode, click → light -->
@@ -753,6 +756,26 @@ Apache 1   Apache 2
       </p>
     </div>
   </footer>
+
+  <!-- ─── COMMAND PALETTE ──────────────────────────── -->
+  <div class="cmdk" id="cmdk" hidden>
+    <div class="terminal cmdk-panel">
+      <div class="terminal-bar">
+        <span class="dot dot-r"></span>
+        <span class="dot dot-y"></span>
+        <span class="dot dot-g"></span>
+        <span class="terminal-title">zsh — carmen@portfolio:~</span>
+        <button class="cmdk-close" id="cmdkClose" aria-label="Close">esc</button>
+      </div>
+      <div class="terminal-body cmdk-body">
+        <div class="cmdk-log" id="cmdkLog"></div>
+        <div class="t-line">
+          <span class="t-prompt">$&nbsp;</span>
+          <input class="cmdk-input" id="cmdkInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-placeholder="cmdk.placeholder" placeholder="escribe un comando o pulsa 1-8 + Intro…">
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ─── DIAGRAM LIGHTBOX ─────────────────────────── -->
   <div class="lightbox" id="lightbox" hidden>

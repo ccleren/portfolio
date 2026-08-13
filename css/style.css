@@ -552,6 +552,49 @@ svg { display: block; }
 .lightbox-close:hover { color: var(--primary); border-color: var(--primary); }
 
 /* ============================================================
+   Command palette — interactive terminal navigation
+   ============================================================ */
+.cmdk-trigger { font-family: var(--mono); font-size: .78rem; letter-spacing: .02em; }
+
+.cmdk {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; justify-content: center; align-items: flex-start;
+  padding: 12vh 24px 24px;
+  background: rgba(6,7,12,.78); backdrop-filter: blur(2px);
+}
+.cmdk[hidden] { display: none; }
+
+.cmdk-panel {
+  width: min(640px, 100%);
+  max-width: 640px;
+  max-height: 68vh;
+  display: flex; flex-direction: column;
+}
+.cmdk-panel .terminal-title { margin-left: 0; }
+.cmdk-close {
+  background: none; border: none; color: var(--text-d);
+  font-family: var(--mono); font-size: .68rem; cursor: pointer;
+  padding: 2px 6px; border-radius: 4px; transition: all var(--tr);
+}
+.cmdk-close:hover { color: var(--primary); }
+
+.cmdk-body { display: flex; flex-direction: column; overflow: hidden; flex: 1; }
+.cmdk-log { overflow-y: auto; font-size: .8rem; line-height: 1.9; margin-bottom: 10px; }
+.cmdk-log .t-line { margin-bottom: 2px; }
+.cmdk-row { display: flex; gap: 10px; padding-left: 14px; }
+.cmdk-num { color: var(--primary); width: 14px; flex: none; }
+.cmdk-id  { color: var(--text); width: 106px; flex: none; }
+.cmdk-desc { color: var(--text-m); }
+.t-err { color: #ff5f57; padding-left: 14px; }
+
+.cmdk-input {
+  background: none; border: none; outline: none; flex: 1;
+  color: var(--text); font-family: var(--mono); font-size: .87rem;
+  caret-color: var(--primary);
+}
+.cmdk-input::placeholder { color: var(--text-d); }
+
+/* ============================================================
    Certifications
    ============================================================ */
 .cert-groups { display: flex; flex-direction: column; gap: 36px; }
@@ -793,6 +836,10 @@ svg { display: block; }
 [data-theme="light"] .terminal-bar    { background: #1a1a2e; border-color: #2a2a42; }
 [data-theme="light"] .terminal-title  { color: #6c7484; }
 [data-theme="light"] .terminal-body   { color: #c8ccd8; }
+[data-theme="light"] .cmdk-id         { color: #c8ccd8; }
+[data-theme="light"] .cmdk-desc       { color: #8a8fa3; }
+[data-theme="light"] .cmdk-input      { color: #c8ccd8; }
+[data-theme="light"] .cmdk-input::placeholder { color: #4d4f66; }
 [data-theme="light"] #tCmd            { color: #c8ccd8; }
 [data-theme="light"] .t-out           { color: #8890a0; }
 

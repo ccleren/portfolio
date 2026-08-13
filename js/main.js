@@ -293,6 +293,152 @@ function initSkillBars() {
 }
 
 // ============================================================
+// Command palette — interactive terminal navigation
+// ============================================================
+const CMDK_COMMANDS = [
+  { n: '1', id: 'about',      run: () => cmdkGo('#about') },
+  { n: '2', id: 'skills',     run: () => cmdkGo('#skills') },
+  { n: '3', id: 'experience', run: () => cmdkGo('#experience') },
+  { n: '4', id: 'education',  run: () => cmdkGo('#education') },
+  { n: '5', id: 'projects',   run: () => cmdkGo('#projects') },
+  { n: '6', id: 'certs', aliases: ['certifications', 'certificaciones'], run: () => cmdkGo('#certifications') },
+  { n: '7', id: 'contact',    run: () => cmdkGo('#contact') },
+  { n: '8', id: 'cv',         run: () => cmdkDownloadCV() },
+  { id: 'github',   run: () => cmdkOpen('https://github.com/ccleren') },
+  { id: 'linkedin', run: () => cmdkOpen('https://www.linkedin.com/in/carmen-clemente-rentero/') },
+  { id: 'email',    run: () => cmdkOpen('mailto:cclementerentero@gmail.com', false) },
+  { id: 'theme',    run: () => cmdkToggleTheme() },
+  { id: 'lang', aliases: ['es', 'en'], run: () => cmdkToggleLang() },
+  { id: 'whoami',   run: () => cmdkPrint(window.t?.('cmdk.out.whoami'), 't-out') },
+  { id: 'clear', aliases: ['cls'], run: () => { document.getElementById('cmdkLog').innerHTML = ''; } },
+  { id: 'help', aliases: ['cmds', '?'], run: () => cmdkPrintHelp() },
+];
+
+function cmdkGo(hash) {
+  cmdkClosePalette();
+  document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function cmdkOpen(url, newTab = true) {
+  cmdkPrint(window.t?.(`cmdk.out.${url.startsWith('mailto') ? 'email' : url.includes('github') ? 'github' : 'linkedin'}`), 't-out');
+  setTimeout(() => {
+    if (newTab) window.open(url, '_blank', 'noopener');
+    else window.location.href = url;
+  }, 300);
+}
+function cmdkDownloadCV() {
+  cmdkPrint(window.t?.('cmdk.out.cv'), 't-out');
+  document.querySelector('a[download]')?.click();
+}
+function cmdkToggleTheme() {
+  document.getElementById('themeToggle')?.click();
+  const theme = document.documentElement.dataset.theme;
+  cmdkPrint(`${window.t?.('cmdk.out.theme')} ${theme}`, 't-ok');
+}
+function cmdkToggleLang() {
+  document.getElementById('langToggle')?.click();
+  cmdkPrint(`${window.t?.('cmdk.out.lang')} ${document.documentElement.lang}`, 't-ok');
+}
+function cmdkPrint(text, cls = 't-out') {
+  const log = document.getElementById('cmdkLog');
+  if (!log || !text) return;
+  const div = document.createElement('div');
+  div.className = cls;
+  div.textContent = text;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+function cmdkPrintHelp() {
+  const log = document.getElementById('cmdkLog');
+  if (!log) return;
+  cmdkPrint(window.t?.('cmdk.helphead'), 't-out');
+  CMDK_COMMANDS.forEach(c => {
+    const row = document.createElement('div');
+    row.className = 'cmdk-row';
+    row.innerHTML = `<span class="cmdk-num">${c.n ?? ''}</span><span class="cmdk-id">${c.id}</span><span class="cmdk-desc">${window.t?.(`cmdk.cmd.${c.id}`) ?? ''}</span>`;
+    log.appendChild(row);
+  });
+  log.scrollTop = log.scrollHeight;
+}
+function cmdkEcho(text) {
+  const log = document.getElementById('cmdkLog');
+  if (!log) return;
+  const line = document.createElement('div');
+  line.className = 't-line';
+  line.innerHTML = `<span class="t-prompt">$&nbsp;</span><span>${text}</span>`;
+  log.appendChild(line);
+  log.scrollTop = log.scrollHeight;
+}
+
+let cmdkHistory = [];
+let cmdkHistoryIdx = -1;
+
+function cmdkClosePalette() {
+  const box = document.getElementById('cmdk');
+  if (!box || box.hidden) return;
+  box.hidden = true;
+  document.body.style.overflow = '';
+}
+
+function initCommandPalette() {
+  const box     = document.getElementById('cmdk');
+  const trigger = document.getElementById('cmdkTrigger');
+  const close   = document.getElementById('cmdkClose');
+  const input   = document.getElementById('cmdkInput');
+  if (!box) return;
+
+  function open() {
+    box.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (!document.getElementById('cmdkLog').dataset.greeted) {
+      cmdkPrint(window.t?.('cmdk.welcome'), 't-out');
+      cmdkPrintHelp();
+      document.getElementById('cmdkLog').dataset.greeted = '1';
+    }
+    input.value = '';
+    input.focus();
+  }
+
+  trigger?.addEventListener('click', open);
+  close?.addEventListener('click', cmdkClosePalette);
+  box.addEventListener('click', e => { if (e.target === box) cmdkClosePalette(); });
+
+  document.addEventListener('keydown', e => {
+    const typing = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName) && document.activeElement !== input;
+    if (!box.hidden && e.key === 'Escape') { cmdkClosePalette(); return; }
+    if (box.hidden && !typing && (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'))) {
+      e.preventDefault();
+      open();
+    }
+  });
+
+  input?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const raw = input.value.trim();
+      if (!raw) return;
+      cmdkEcho(raw);
+      cmdkHistory.push(raw);
+      cmdkHistoryIdx = cmdkHistory.length;
+      const query = raw.toLowerCase();
+      const cmd = CMDK_COMMANDS.find(c => c.n === query || c.id === query || c.aliases?.includes(query));
+      if (cmd) cmd.run();
+      else cmdkPrint(window.t?.('cmdk.notfound'), 't-err');
+      input.value = '';
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (cmdkHistoryIdx > 0) { cmdkHistoryIdx--; input.value = cmdkHistory[cmdkHistoryIdx] ?? ''; }
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (cmdkHistoryIdx < cmdkHistory.length - 1) { cmdkHistoryIdx++; input.value = cmdkHistory[cmdkHistoryIdx] ?? ''; }
+      else { cmdkHistoryIdx = cmdkHistory.length; input.value = ''; }
+    } else if (e.key === 'Tab') {
+      e.preventDefault();
+      const match = CMDK_COMMANDS.find(c => c.id.startsWith(input.value.trim().toLowerCase()));
+      if (match) input.value = match.id;
+    }
+  });
+}
+
+// ============================================================
 // Diagram lightbox — full architecture image behind the ASCII diagram
 // ============================================================
 function initDiagramLightbox() {
@@ -395,6 +541,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initForm();
   initSkillBars();
+  initCommandPalette();
   initDiagramLightbox();
   initProjectStatus();
   runTerminal();
