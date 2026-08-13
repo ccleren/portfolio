@@ -107,7 +107,7 @@ const TRANSLATIONS = {
     'cmdk.out.email':    'abriendo cliente de correo…',
     'cmdk.out.theme':    'tema →',
     'cmdk.out.lang':     'idioma →',
-    'cmdk.out.whoami':   'Cloud & DevOps Engineer. 4+ años rompiendo cosas en producción para luego automatizar que no vuelva a pasar.',
+    'cmdk.out.whoami':   'De resolver incidencias a las 3 AM a diseñar para que no ocurran. Cloud & DevOps Engineer. 4+ años aprendiendo cómo se sostiene todo esto.',
   },
 
   en: {
@@ -218,7 +218,7 @@ const TRANSLATIONS = {
     'cmdk.out.email':    'opening mail client…',
     'cmdk.out.theme':    'theme →',
     'cmdk.out.lang':     'language →',
-    'cmdk.out.whoami':   'Cloud & DevOps Engineer. 4+ years breaking things in production so I could automate away the next incident.',
+    'cmdk.out.whoami':   'From firefighting incidents at 3 AM to designing so they never happen. Cloud & DevOps Engineer. 4+ years learning how it all stays standing.',
   }
 };
 
