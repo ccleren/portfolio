@@ -102,6 +102,13 @@ const SEQUENCES = [
       { t: '> AZ-900 certified',     c: 't-inf' },
     ]
   },
+  {
+    cmd: './portfolio --interactive',
+    lines: [
+      { t: 'iniciando modo interactivo…',              c: 't-out' },
+      { t: '→ pulsa / o haz clic aquí para probarlo',   c: 't-inf' },
+    ]
+  },
 ];
 
 let seqIdx = 0;
@@ -290,6 +297,16 @@ function initSkillBars() {
     });
   }, { threshold: 0.15 });
   document.querySelectorAll('.metrics-panel').forEach(el => io.observe(el));
+}
+
+// ============================================================
+// Hero terminal → opens the interactive command palette
+// ============================================================
+function initHeroTerminalLink() {
+  const term = document.querySelector('.bento-term .terminal');
+  term?.addEventListener('click', () => {
+    document.getElementById('cmdkTrigger')?.click();
+  });
 }
 
 // ============================================================
@@ -541,6 +558,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initForm();
   initSkillBars();
+  initHeroTerminalLink();
   initCommandPalette();
   initDiagramLightbox();
   initProjectStatus();

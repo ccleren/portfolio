@@ -992,6 +992,11 @@ svg { display: block; }
 .bento-term .terminal {
   max-width: none; border: none; border-radius: 0; box-shadow: none;
   height: 100%; display: flex; flex-direction: column;
+  cursor: pointer; transition: background var(--tr);
+}
+.bento-term .terminal:hover { background: var(--bg-e); }
+.bento-term .terminal:hover .terminal-title::after {
+  content: ' · click or /'; color: var(--primary);
 }
 .bento-term .terminal-body { flex: 1; min-height: 0; }
 
