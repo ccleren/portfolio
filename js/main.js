@@ -233,16 +233,24 @@ function initCounters() {
 // ============================================================
 // Theme toggle
 // ============================================================
+const THEME_COLORS = { dark: '#09090f', light: '#f3f3f9' };
+
+function syncThemeColorTag(theme) {
+  document.getElementById('themeColorTag')?.setAttribute('content', THEME_COLORS[theme]);
+}
+
 function initTheme() {
   const saved = localStorage.getItem('cc-theme') || 'dark';
   document.documentElement.dataset.theme = saved;
   updateThemeIcon(saved);
+  syncThemeColorTag(saved);
 
   document.getElementById('themeToggle')?.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     localStorage.setItem('cc-theme', next);
     updateThemeIcon(next);
+    syncThemeColorTag(next);
   });
 }
 

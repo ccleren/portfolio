@@ -23,7 +23,7 @@ const TRANSLATIONS = {
     'about.stat.years':   'Años de experiencia',
     'about.stat.clients': 'Clientes en producción',
     'about.stat.certs':   'Certificaciones',
-    'about.stat.clouds':  'Cloud providers',
+    'about.stat.clouds':  'Proveedores cloud',
 
     'skills.title':      'Habilidades',
     'skills.cloud':      '☁️  Cloud',
