@@ -18,7 +18,7 @@ Incluye:
 
 - **Sobre mí** — presentación y enfoque profesional.
 - **Experiencia** — trayectoria en Accenture (cuentas Vodafone y MasOrange).
-- **Formación** — estudios y certificaciones (AWS, Azure, Google, Scrum, entre otras).
+- **Formación** — estudios y certificaciones (Microsoft Azure, AWS, Cisco CCNA, Google, entre otras).
 - **Proyectos** — casos prácticos de arquitectura cloud y DevOps, con estado en vivo tomado de GitHub.
 - **Contacto** — email, LinkedIn y GitHub.
 
@@ -73,6 +73,7 @@ Aplicación móvil para gestionar reservas de salas, con detección de conflicto
 
 - 🌗 **Modo claro / oscuro**, con preferencia guardada en el navegador.
 - 🌐 **Español / inglés**, con traducción completa de la interfaz y los proyectos.
+- ⌨️ **Terminal interactiva**: paleta de comandos (`/`, `Ctrl/Cmd+K` o clic en la terminal del hero) para navegar el sitio, descargar el CV, cambiar tema/idioma y algún easter egg.
 - 📡 **Estado de proyectos en vivo**: cada card consulta la API de GitHub y muestra si el repo está activo, estable o archivado según su actividad real.
 - 🖼️ **Diagramas de arquitectura** en ASCII por proyecto, con imagen ampliada en un lightbox.
 - 📄 **Descarga directa del CV** en PDF.
