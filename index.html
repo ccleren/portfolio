@@ -447,17 +447,15 @@ S3 privado  (build de Angular)
             <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
           </div>
           <h3 class="proj-title" data-i18n="proj.2.title">Pipeline CI/CD con Jenkins</h3>
-          <p class="proj-desc" data-i18n="proj.2.desc">Los despliegues manuales de una aplicación PHP eran lentos, propensos a errores y sin trazabilidad. Construí un pipeline en Jenkins con etapas de build, análisis estático, tests automatizados y despliegue con verificación post-deploy. Si la verificación falla, el rollback se ejecuta solo. Cada merge a main pasa exactamente por el mismo proceso — sin variabilidad humana.</p>
+          <p class="proj-desc" data-i18n="proj.2.desc">Los despliegues manuales de una aplicación PHP eran lentos, propensos a errores y sin trazabilidad. Automaticé el proceso completo con un pipeline en Jenkins: clona el repositorio, despliega los contenedores con Docker Compose, copia los ficheros PHP al volumen de Apache, carga las tablas SQL en la base de datos y ejecuta Composer para las dependencias. Cada merge a main pasa exactamente por el mismo proceso — sin variabilidad humana.</p>
           <pre class="proj-diagram" data-i18n="proj.2.diagram">GitHub push → main
         │
         ▼
-Jenkins  (build · análisis · tests · deploy)
+Jenkins  (clone → deploy → copia PHP → carga SQL → composer)
         │
         ▼
 Docker Compose  (Apache · MySQL · phpMyAdmin)
-        │
-        ├─ ✓ verificación OK   → sigue en producción
-        └─ ✗ verificación FAIL → rollback automático</pre>
+        ↑ mismo proceso en cada merge a main</pre>
           <button class="diagram-link" type="button" data-img="img/Tienda_Jenkins_Docker.png" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
           <div class="tags mt-auto">
             <span class="tag">Jenkins</span>
@@ -482,16 +480,13 @@ Docker Compose  (Apache · MySQL · phpMyAdmin)
             <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
           </div>
           <h3 class="proj-title" data-i18n="proj.4.title">Reserva de Salas</h3>
-          <p class="proj-desc" data-i18n="proj.4.desc">La gestión manual de salas generaba solapamientos y nadie tenía visibilidad real de la disponibilidad. Desarrollé una aplicación móvil en Flutter conectada a Firebase Firestore, con autenticación, panel de administración y detección de conflictos en tiempo real: si una sala ya está reservada, el sistema lo bloquea antes de confirmar gracias a los listeners en tiempo real de Firestore. Una sola interfaz centraliza todo y elimina los dobles booking.</p>
+          <p class="proj-desc" data-i18n="proj.4.desc">La gestión manual de salas generaba solapamientos y nadie tenía visibilidad real de la disponibilidad. Desarrollé una aplicación móvil en Flutter conectada a Firebase Firestore, con listado de salas disponibles, gestión de reservas y una pantalla de login. La integración con Firebase Auth, Google y Facebook Sign-In (ya añadidas como dependencia) y la detección automática de solapamientos siguen en el roadmap.</p>
           <pre class="proj-diagram" data-i18n="proj.4.diagram">Flutter app (Dart)
         │
         ▼
-   Firebase Auth
+   Firebase Firestore
         │
-        ▼
-   Firestore  (salas · reservas)
-        │
-        ↑ listeners en tiempo real → bloquea reservas duplicadas al instante</pre>
+        ↓ listado de salas · gestión de reservas en la nube</pre>
           <button class="diagram-link" type="button" data-img="img/Reserva_Salas_Flutter_Firebase.png" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
           <div class="tags mt-auto">
             <span class="tag">Flutter</span>

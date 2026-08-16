@@ -458,7 +458,6 @@ svg { display: block; }
 /* ============================================================
    Projects
    ============================================================ */
-.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px,1fr)); gap: 20px; }
 .project-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -720,7 +719,7 @@ svg { display: block; }
 }
 
 @media (max-width: 480px) {
-  .skills-grid, .projects-grid, .certs-grid { grid-template-columns: 1fr; }
+  .skills-grid, .certs-grid { grid-template-columns: 1fr; }
   .footer-inner { flex-direction: column; text-align: center; }
 }
 

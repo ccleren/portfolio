@@ -157,7 +157,7 @@ async function runTerminal() {
 // ============================================================
 // Hero role rotator
 // ============================================================
-const ROLES = ['Cloud Engineer', 'GCP · Kubernetes', 'Terraform · IaC', 'CI/CD · Jenkins', 'Azure · AZ-900', 'AWS · S3 · Orgs'];
+const ROLES = ['Cloud Engineer', 'GCP · Kubernetes', 'Terraform · IaC', 'CI/CD · Jenkins', 'Azure · AZ-900', 'AWS · S3 · Orgs', 'Angular · AWS'];
 let roleIdx = 0;
 
 async function rotateRole() {
