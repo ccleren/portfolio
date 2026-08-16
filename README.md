@@ -68,13 +68,15 @@ Aplicación móvil para gestionar reservas de salas, con detección de conflicto
 
 ## 🛠️ Tecnologías utilizadas
 
-**Cloud:** AWS · GCP · Azure
+**Cloud:** AWS · GCP · Azure · IAM · VPC · EC2 · S3 · AWS Organizations
 **Containers & Orquestación:** Docker · Kubernetes · GKE · Helm
-**IaC & Automatización:** Terraform · Ansible · Bash
-**CI/CD:** Jenkins · GitHub Actions
-**Sistemas & ITSM:** Linux · SAP · Remedy · Geneva
-**Frontend:** Angular · Flutter
-**Lenguajes:** PHP · Python · Bash · SQL · Dart
+**IaC & Automatización:** Terraform · Ansible · Bash · PowerShell · YAML
+**CI/CD:** Jenkins · GitHub Actions · HAProxy
+**Observabilidad:** Cloud Logging · Trazas y logs · Alarmas
+**Bases de Datos:** PostgreSQL · Oracle PL/SQL
+**Sistemas & ITSM:** Linux · Redes · SAP · Remedy · Geneva
+**Frontend:** Flutter
+**Lenguajes:** PHP · Python · Java · SQL · Git · XML · JSON · Dart
 
 ---
 
