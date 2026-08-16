@@ -74,7 +74,7 @@ Aplicación móvil para gestionar reservas de salas, con detección de conflicto
 **CI/CD:** Jenkins · GitHub Actions · HAProxy
 **Observabilidad:** Cloud Logging · Trazas y logs · Alarmas
 **Bases de Datos:** PostgreSQL · Oracle PL/SQL
-**Sistemas & ITSM:** Linux · Redes · SAP · Remedy · Geneva
+**Sistemas & ITSM:** Linux · Windows · Redes · Remedy · SAP · Geneva · Amdocs
 **Frontend:** Flutter
 **Lenguajes:** PHP · Python · Java · SQL · Git · XML · JSON · Dart
 
