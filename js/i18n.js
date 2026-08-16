@@ -72,6 +72,9 @@ const TRANSLATIONS = {
     'proj.4.title': 'Reserva de Salas',
     'proj.4.desc':  'La gestión manual de salas generaba solapamientos y nadie tenía visibilidad real de la disponibilidad. Desarrollé una aplicación móvil en Flutter conectada a Firebase Firestore, con autenticación, panel de administración y detección de conflictos en tiempo real: si una sala ya está reservada, el sistema lo bloquea antes de confirmar gracias a los listeners en tiempo real de Firestore. Una sola interfaz centraliza todo y elimina los dobles booking.',
     'proj.4.diagram': 'Flutter app (Dart)\n        │\n        ▼\n   Firebase Auth\n        │\n        ▼\n   Firestore  (salas · reservas)\n        │\n        ↑ listeners en tiempo real → bloquea reservas duplicadas al instante',
+    'proj.5.title': 'Angular + AWS Static Hosting',
+    'proj.5.desc':  'Publicar una SPA en un bucket S3 abierto al público es un riesgo de seguridad innecesario. Provisioné con Terraform una arquitectura completa — S3 privado con Block Public Access, CloudFront como CDN con Origin Access Control, ACM para el certificado SSL y Route 53 para el DNS — con despliegue automatizado vía GitHub Actions autenticado por OIDC, sin credenciales estáticas. El resultado es contenido servido globalmente con HTTPS forzado y el bucket completamente inaccesible desde fuera de CloudFront.',
+    'proj.5.diagram': 'Cliente\n   │\n   ▼\nRoute 53  (DNS)\n   │\n   ▼\nCloudFront  (CDN · HTTPS · OAC)\n   │\n   ▼\nS3 privado  (build de Angular)\n        ↑ ACM (SSL) · GitHub Actions (OIDC, sin claves)',
 
     'certs.title': 'Certificaciones',
     'certs.group.cloud':  '☁️ &nbsp;Cloud e Infraestructura',
@@ -139,7 +142,7 @@ const TRANSLATIONS = {
 
     'about.title':        'About me',
     'about.p1':           'Over 4 years of experience keeping systems from failing. I started managing L2 incidents on telecom projects — <em>CRM, billing, SAP, Geneva</em> — in environments with over <strong>30 million clients</strong>. I reduced ticket reopenings by <strong>32%</strong> and learned first-hand why infrastructure matters when the system fails at midnight.',
-    'about.p2':           'Today I work with <strong>Kubernetes on GCP</strong> and <strong>AWS</strong> services in production for MasOrange (via Accenture), building the infrastructure I used to maintain. Certified in <em>Microsoft Azure</em> (AZ-900), with top honours in my ASIR degree.',
+    'about.p2':           'Today I work with <strong>Kubernetes on GCP</strong> and <strong>AWS</strong> services in production for MasOrange (Accenture), building the infrastructure I used to maintain. Certified in <em>Microsoft Azure</em> (AZ-900), with top honours in my ASIR degree.',
     'about.p3':           'Technologies I work with regularly:',
     'about.stat.years':   'Years of experience',
     'about.stat.clients': 'Clients in production',
@@ -160,7 +163,7 @@ const TRANSLATIONS = {
     'exp.job1.co':    'Accenture · MasOrange Project · Remote/Málaga',
     'exp.job1.b1':    'L2 support for digital subscription microservices (Netflix, HBO, Disney+) on <strong>PostgreSQL on GCP</strong> for over 30M clients.',
     'exp.job1.b2':    'Production incident diagnosis through GCP log trace analysis (Java-to-JSON conversion) and production code error pattern identification.',
-    'exp.job1.b3':    'Automated subscription sign-ups and cancellations via <strong>S3 files on Kubernetes/GCP</strong>, reducing manual processing time.',
+    'exp.job1.b3':    'Automated subscription sign-ups and cancellations through <strong>S3 files on Kubernetes/GCP</strong>, reducing manual processing time.',
     'exp.job2.pill':  '● completed',
     'exp.job2.co':    'Accenture · Vodafone Project · Remote/Málaga',
     'exp.job2.promo': '↑ promoted Nov 2024',
@@ -193,6 +196,9 @@ const TRANSLATIONS = {
     'proj.4.title': 'Room Booking System',
     'proj.4.desc':  'Manual room management was generating scheduling conflicts with no real visibility into availability. I built a Flutter mobile app connected to Firebase Firestore, with user authentication, an admin panel, and real-time conflict detection: if a room is already booked, the system blocks it before confirming, powered by Firestore\'s real-time listeners. A single interface centralises everything and eliminates double bookings.',
     'proj.4.diagram': 'Flutter app (Dart)\n        │\n        ▼\n   Firebase Auth\n        │\n        ▼\n   Firestore  (rooms · bookings)\n        │\n        ↑ real-time listeners → blocks duplicate bookings instantly',
+    'proj.5.title': 'Angular + AWS Static Hosting',
+    'proj.5.desc':  'Publishing an SPA to a publicly-open S3 bucket is an unnecessary security risk. I provisioned a full architecture with Terraform — private S3 with Block Public Access, CloudFront as a CDN with Origin Access Control, ACM for the SSL certificate, and Route 53 for DNS — with automated deployment through GitHub Actions authenticated with OIDC, no static credentials. The result is content served globally with HTTPS enforced and the bucket completely unreachable from outside CloudFront.',
+    'proj.5.diagram': 'Client\n   │\n   ▼\nRoute 53  (DNS)\n   │\n   ▼\nCloudFront  (CDN · HTTPS · OAC)\n   │\n   ▼\nPrivate S3  (Angular build)\n        ↑ ACM (SSL) · GitHub Actions (OIDC, no static keys)',
 
     'certs.title': 'Certifications',
     'certs.group.cloud':  '☁️ &nbsp;Cloud &amp; Infrastructure',

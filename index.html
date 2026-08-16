@@ -395,35 +395,41 @@
         <h2 class="section-title" data-i18n="proj.title">Proyectos</h2>
       </div>
       <div class="bento-projects">
+        <div class="masonry-col">
 
         <article class="project-card fade-in">
           <div class="proj-header">
-            <p class="proj-cat">INFRASTRUCTURE</p>
+            <p class="proj-cat">HOSTING</p>
             <div class="proj-links">
-              <a href="https://github.com/ccleren/aws-organizations-landing-zone" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
+              <a href="https://github.com/ccleren/angular-aws-static-hosting" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
               </a>
             </div>
           </div>
-          <div class="proj-status" data-repo="ccleren/aws-organizations-landing-zone">
+          <div class="proj-status" data-repo="ccleren/angular-aws-static-hosting">
             <span class="pulse-dot"></span>
             <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
           </div>
-          <h3 class="proj-title" data-i18n="proj.1.title">AWS Organizations Landing Zone</h3>
-          <p class="proj-desc" data-i18n="proj.1.desc">El reto: organizar un entorno AWS multi-equipo con aislamiento real entre Dev y Prod sin perder visibilidad centralizada. Diseñé con Terraform la estructura de cuentas completa — Management, Security, Log Archive y cuentas por entorno — con SCPs que bloquean regiones no autorizadas a nivel raíz. El resultado es un baseline de seguridad aplicado por política, no por convención, con todos los logs auditables desde una única cuenta.</p>
-          <pre class="proj-diagram" data-i18n="proj.1.diagram">Management Account
-├── Security Account  (CloudTrail · GuardDuty)
-├── Log Archive       (S3 audit · immutable)
-├── Dev Account       (VPC · IAM · sandbox)
-└── Prod Account      (VPC · IAM · SCPs enforced)
-         ↑ todo provisionado con Terraform</pre>
-          <button class="diagram-link" type="button" data-img="img/AWS_Organizations_Landing_Zone.png" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
+          <h3 class="proj-title" data-i18n="proj.5.title">Angular + AWS Static Hosting</h3>
+          <p class="proj-desc" data-i18n="proj.5.desc">Publicar una SPA en un bucket S3 abierto al público es un riesgo de seguridad innecesario. Provisioné con Terraform una arquitectura completa — S3 privado con Block Public Access, CloudFront como CDN con Origin Access Control, ACM para el certificado SSL y Route 53 para el DNS — con despliegue automatizado a través de GitHub Actions autenticado por OIDC, sin credenciales estáticas. El resultado es contenido servido globalmente con HTTPS forzado y el bucket completamente inaccesible desde fuera de CloudFront.</p>
+          <pre class="proj-diagram" data-i18n="proj.5.diagram">Cliente
+   │
+   ▼
+Route 53  (DNS)
+   │
+   ▼
+CloudFront  (CDN · HTTPS · OAC)
+   │
+   ▼
+S3 privado  (build de Angular)
+        ↑ ACM (SSL) · GitHub Actions (OIDC, sin claves)</pre>
+          <button class="diagram-link" type="button" data-img="img/Angular_AWS_Static_Hosting.png" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
           <div class="tags mt-auto">
-            <span class="tag tag-aws">AWS Organizations</span>
+            <span class="tag">Angular</span>
+            <span class="tag tag-aws">AWS</span>
             <span class="tag tag-tf">Terraform</span>
+            <span class="tag">CloudFront</span>
             <span class="tag">S3</span>
-            <span class="tag">IAM</span>
-            <span class="tag">VPC</span>
           </div>
         </article>
 
@@ -464,39 +470,6 @@ Docker Compose  (Apache · MySQL · phpMyAdmin)
 
         <article class="project-card fade-in">
           <div class="proj-header">
-            <p class="proj-cat">NETWORKING</p>
-            <div class="proj-links">
-              <a href="https://github.com/ccleren/haproxyweb" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-              </a>
-            </div>
-          </div>
-          <div class="proj-status" data-repo="ccleren/haproxyweb">
-            <span class="pulse-dot"></span>
-            <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
-          </div>
-          <h3 class="proj-title" data-i18n="proj.3.title">HAProxy + Apache: Alta Disponibilidad</h3>
-          <p class="proj-desc" data-i18n="proj.3.desc">Un servidor Apache único es un punto de fallo: si cae, cae el servicio. Configuré HAProxy como balanceador delante de un cluster de servidores Apache con health checks activos y distribución round-robin. Cuando un nodo falla, el tráfico se redirige automáticamente al resto en segundos — sin intervención manual y sin que el usuario note nada.</p>
-          <pre class="proj-diagram" data-i18n="proj.3.diagram">Cliente (peticiones HTTP)
-        │
-        ▼
-   HAProxy  (health checks · round-robin)
-        │
-   ┌────┴────┐
-   ▼         ▼
-Apache 1   Apache 2
-        ↑ nodo caído → tráfico redirigido en segundos</pre>
-          <button class="diagram-link" type="button" data-img="img/HAProxy_Apache_Docker.png" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
-          <div class="tags mt-auto">
-            <span class="tag">HAProxy</span>
-            <span class="tag">Apache</span>
-            <span class="tag">Docker</span>
-            <span class="tag">HA</span>
-          </div>
-        </article>
-
-        <article class="project-card fade-in">
-          <div class="proj-header">
             <p class="proj-cat">APPLICATION</p>
             <div class="proj-links">
               <a href="https://github.com/ccleren/reserva_salas_app" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
@@ -528,6 +501,74 @@ Apache 1   Apache 2
           </div>
         </article>
 
+        </div>
+        <div class="masonry-col">
+
+        <article class="project-card fade-in">
+          <div class="proj-header">
+            <p class="proj-cat">INFRASTRUCTURE</p>
+            <div class="proj-links">
+              <a href="https://github.com/ccleren/aws-organizations-landing-zone" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="proj-status" data-repo="ccleren/aws-organizations-landing-zone">
+            <span class="pulse-dot"></span>
+            <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
+          </div>
+          <h3 class="proj-title" data-i18n="proj.1.title">AWS Organizations Landing Zone</h3>
+          <p class="proj-desc" data-i18n="proj.1.desc">El reto: organizar un entorno AWS multi-equipo con aislamiento real entre Dev y Prod sin perder visibilidad centralizada. Diseñé con Terraform la estructura de cuentas completa — Management, Security, Log Archive y cuentas por entorno — con SCPs que bloquean regiones no autorizadas a nivel raíz. El resultado es un baseline de seguridad aplicado por política, no por convención, con todos los logs auditables desde una única cuenta.</p>
+          <pre class="proj-diagram" data-i18n="proj.1.diagram">Management Account
+├── Security Account  (CloudTrail · GuardDuty)
+├── Log Archive       (S3 audit · immutable)
+├── Dev Account       (VPC · IAM · sandbox)
+└── Prod Account      (VPC · IAM · SCPs enforced)
+         ↑ todo provisionado con Terraform</pre>
+          <button class="diagram-link" type="button" data-img="img/AWS_Organizations_Landing_Zone.png" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
+          <div class="tags mt-auto">
+            <span class="tag tag-aws">AWS Organizations</span>
+            <span class="tag tag-tf">Terraform</span>
+            <span class="tag">S3</span>
+            <span class="tag">IAM</span>
+            <span class="tag">VPC</span>
+          </div>
+        </article>
+
+        <article class="project-card fade-in">
+          <div class="proj-header">
+            <p class="proj-cat">NETWORKING</p>
+            <div class="proj-links">
+              <a href="https://github.com/ccleren/haproxyweb" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="proj-status" data-repo="ccleren/haproxyweb">
+            <span class="pulse-dot"></span>
+            <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
+          </div>
+          <h3 class="proj-title" data-i18n="proj.3.title">HAProxy + Apache: Alta Disponibilidad</h3>
+          <p class="proj-desc" data-i18n="proj.3.desc">Un servidor Apache único es un punto de fallo: si cae, cae el servicio. Configuré HAProxy como balanceador delante de un cluster de servidores Apache con health checks activos y distribución round-robin. Cuando un nodo falla, el tráfico se redirige automáticamente al resto en segundos — sin intervención manual y sin que el usuario note nada.</p>
+          <pre class="proj-diagram" data-i18n="proj.3.diagram">Cliente (peticiones HTTP)
+        │
+        ▼
+   HAProxy  (health checks · round-robin)
+        │
+   ┌────┴────┐
+   ▼         ▼
+Apache 1   Apache 2
+        ↑ nodo caído → tráfico redirigido en segundos</pre>
+          <button class="diagram-link" type="button" data-img="img/HAProxy_Apache_Docker.png" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
+          <div class="tags mt-auto">
+            <span class="tag">HAProxy</span>
+            <span class="tag">Apache</span>
+            <span class="tag">Docker</span>
+            <span class="tag">HA</span>
+          </div>
+        </article>
+
+        </div>
       </div>
     </div>
   </section>

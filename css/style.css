@@ -1029,16 +1029,21 @@ svg { display: block; }
 }
 
 /* ============================================================
-   Projects layout — masonry via CSS columns, so each column
-   packs independently instead of leaving gaps under shorter cards
+   Projects layout — manual 2-column masonry (odd/even split in
+   markup) so each column packs independently without gaps, while
+   still preserving DOM order (first card = top-left)
    ============================================================ */
 .bento-projects {
-  columns: 2;
-  column-gap: 14px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
 }
-.bento-projects .project-card {
-  break-inside: avoid;
-  margin-bottom: 14px;
+.masonry-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 /* ============================================================
@@ -1053,7 +1058,7 @@ svg { display: block; }
 @media (max-width: 640px) {
   .bento-hero { grid-template-columns: 1fr 1fr; }
   .bento-stat:nth-child(n+6) { display: none; }
-  .bento-projects { columns: 1; }
+  .bento-projects { flex-direction: column; }
 }
 
 @media (max-width: 480px) {
