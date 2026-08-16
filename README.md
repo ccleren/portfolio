@@ -26,6 +26,14 @@ Incluye:
 
 ## 📌 Proyectos destacados
 
+### 🌐 Angular + AWS Static Hosting
+
+SPA de Angular servida globalmente con CloudFront, sin exponer el bucket S3: S3 privado con Block Public Access, CloudFront con Origin Access Control, ACM y Route 53, con despliegue automatizado vía GitHub Actions autenticado por OIDC.
+
+**Tecnologías:** Angular, AWS, Terraform, CloudFront, S3.
+
+---
+
 ### 🏢 AWS Organizations Landing Zone
 
 Arquitectura multi-cuenta empresarial con AWS Organizations, aislamiento real entre Dev y Prod, SCPs y logs centralizados.
@@ -65,6 +73,7 @@ Aplicación móvil para gestionar reservas de salas, con detección de conflicto
 **IaC & Automatización:** Terraform · Ansible · Bash
 **CI/CD:** Jenkins · GitHub Actions
 **Sistemas & ITSM:** Linux · SAP · Remedy · Geneva
+**Frontend:** Angular · Flutter
 **Lenguajes:** PHP · Python · Bash · SQL · Dart
 
 ---
@@ -92,13 +101,14 @@ Aplicación móvil para gestionar reservas de salas, con detección de conflicto
 │   ├── main.js          # interacciones, animaciones, estado de proyectos vía GitHub API
 │   └── i18n.js          # diccionario de traducciones ES/EN
 ├── img/                  # diagramas de arquitectura de cada proyecto
+├── favicon.svg
 ├── Carmen_Clemente_Rentero_CV.pdf
 └── README.md
 ```
 
 ## 🧱 Stack
 
-HTML5 · CSS3 (custom properties, CSS Grid/Columns) · JavaScript vanilla (ES6+) — sin frameworks, sin dependencias, sin build step.
+HTML5 · CSS3 (custom properties, Grid/Flexbox) · JavaScript vanilla (ES6+) — sin frameworks, sin dependencias, sin build step.
 
 ---
 
