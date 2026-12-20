@@ -108,7 +108,8 @@ Aplicación móvil para gestionar reservas de salas, con detección de conflicto
 
 ## 🛠️ Tecnologías utilizadas
 
-**Cloud:** AWS · GCP · Azure · IAM · VPC · EC2 · S3 · AWS Organizations · Lambda · Bedrock
+**Cloud:** AWS · GCP · Azure · IAM · VPC · EC2 · S3 · AWS Organizations · Lambda
+**IA & Machine Learning:** Amazon Bedrock · RAG · Knowledge Bases · S3 Vectors · Rekognition · Vertex AI
 **Containers & Orquestación:** Docker · Kubernetes · GKE · Helm · EKS · ECS · Fargate
 **IaC & Automatización:** Terraform · Ansible · Bash · PowerShell · YAML
 **CI/CD:** Jenkins · GitHub Actions · HAProxy

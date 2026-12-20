@@ -334,7 +334,7 @@ section.section:first-of-type { border-top: none; }
 /* ============================================================
    Skills
    ============================================================ */
-.skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 32px; }
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 32px; }
 .skill-card { background: transparent; }
 .skill-cat {
   font-family: var(--mono); font-size: .72rem; font-weight: 600;
@@ -354,7 +354,8 @@ section.section:first-of-type { border-top: none; }
 .skills-grid .skill-card:nth-of-type(7) .skill-cat { color: var(--c-amber); }
 .skills-grid .skill-card:nth-of-type(3) .skill-cat,
 .skills-grid .skill-card:nth-of-type(8) .skill-cat { color: var(--c-green); }
-.skills-grid .skill-card:nth-of-type(4) .skill-cat { color: var(--c-violet); }
+.skills-grid .skill-card:nth-of-type(4) .skill-cat,
+.skills-grid .skill-card:nth-of-type(9) .skill-cat { color: var(--c-violet); }
 .skills-grid .skill-card:nth-of-type(5) .skill-cat { color: var(--c-coral); }
 
 @media (max-width: 900px) { .skills-grid { grid-template-columns: repeat(2,1fr); } }

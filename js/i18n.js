@@ -27,6 +27,7 @@ const TRANSLATIONS = {
 
     'skills.title':      'Habilidades',
     'skills.cloud':      'Cloud',
+    'skills.ai':         'IA & Machine Learning',
     'skills.containers': 'Contenedores & Orquestación',
     'skills.iac':        'IaC & Automatización',
     'skills.cicd':       'CI/CD',
@@ -172,6 +173,7 @@ const TRANSLATIONS = {
 
     'skills.title':      'Skills',
     'skills.cloud':      'Cloud',
+    'skills.ai':         'AI & Machine Learning',
     'skills.containers': 'Containers & Orchestration',
     'skills.iac':        'IaC & Automation',
     'skills.cicd':       'CI/CD',
