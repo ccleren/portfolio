@@ -26,6 +26,46 @@ Incluye:
 
 ## 📌 Proyectos destacados
 
+### 📡 Spotter: detector de caídas masivas
+
+Proyecto final del bootcamp. Detecta caídas masivas a partir de las incidencias de clientes de una operadora: API FastAPI + PostgreSQL en Amazon EKS, Prometheus con regla de alerta, dashboard de Grafana, avisos por correo con Alertmanager y Amazon SES, y clasificación de incidencias con IA (Amazon Bedrock) usando EKS Pod Identity.
+
+**Tecnologías:** Amazon EKS, Terraform, Prometheus, Grafana, Bedrock, FastAPI, PostgreSQL, GitHub Actions.
+
+---
+
+### 🍷 Envero: sumiller virtual con RAG
+
+Sumiller virtual para una tienda de vinos ficticia con RAG sobre Amazon Bedrock Knowledge Bases y S3 Vectors (Titan Embeddings V2 + Nova 2 Lite). Recomienda solo vinos del catálogo y cita sus fuentes. App en Docker Compose (FastAPI + nginx), sin claves estáticas: AssumeRole en local y OIDC en CI.
+
+**Tecnologías:** Amazon Bedrock, S3 Vectors, Terraform, FastAPI, Docker, GitHub Actions.
+
+---
+
+### 🔍 Vision Lab: Rekognition serverless
+
+Análisis de imágenes y vídeos con Amazon Rekognition en una arquitectura serverless orientada a eventos: API Gateway, tres Lambdas, S3, SNS y CloudFront con OAC, con CI/CD con aprobación manual vía GitHub Actions y OIDC.
+
+**Tecnologías:** Lambda, Rekognition, API Gateway, CloudFront, S3, SNS, Terraform, Python.
+
+---
+
+### 🎮 Pokedex en Amazon EKS
+
+Frontend Angular y dos APIs (Node.js y .NET) con MongoDB orquestados en Amazon EKS: un único ALB mediante Ingress, persistencia en EBS, IRSA para SES y todo desplegado con un solo `terraform apply`.
+
+**Tecnologías:** Kubernetes, EKS, Terraform, Docker, MongoDB, GitHub Actions.
+
+---
+
+### 🏗️ CloudPulse: ECS con EC2 + Fargate
+
+Tres microservicios en un clúster de Amazon ECS con tipos de lanzamiento mixtos (EC2 + Fargate), ALB con path-based routing, autoescalado a dos niveles y CloudWatch Container Insights, en 10 módulos de Terraform.
+
+**Tecnologías:** ECS, Fargate, EC2, ALB, ECR, CloudWatch, Terraform, GitHub Actions.
+
+---
+
 ### 🌐 Angular + AWS Static Hosting
 
 SPA de Angular servida globalmente con CloudFront, sin exponer el bucket S3: S3 privado con Block Public Access, CloudFront con Origin Access Control, ACM y Route 53, con despliegue automatizado vía GitHub Actions autenticado por OIDC.
@@ -68,12 +108,12 @@ Aplicación móvil para gestionar reservas de salas, con detección de conflicto
 
 ## 🛠️ Tecnologías utilizadas
 
-**Cloud:** AWS · GCP · Azure · IAM · VPC · EC2 · S3 · AWS Organizations
-**Containers & Orquestación:** Docker · Kubernetes · GKE · Helm
+**Cloud:** AWS · GCP · Azure · IAM · VPC · EC2 · S3 · AWS Organizations · Lambda · Bedrock
+**Containers & Orquestación:** Docker · Kubernetes · GKE · Helm · EKS · ECS · Fargate
 **IaC & Automatización:** Terraform · Ansible · Bash · PowerShell · YAML
 **CI/CD:** Jenkins · GitHub Actions · HAProxy
-**Observabilidad:** Cloud Logging · Trazas y logs · Alarmas
-**Bases de Datos:** PostgreSQL · Oracle PL/SQL
+**Observabilidad:** Cloud Logging · Prometheus · Grafana · CloudWatch · Trazas y logs · Alarmas
+**Bases de Datos:** PostgreSQL · Oracle PL/SQL · MongoDB
 **Sistemas & ITSM:** Linux · Windows · Redes · Remedy · SAP · Geneva · Amdocs
 **Frontend:** Flutter
 **Lenguajes:** PHP · Python · Java · SQL · Git · XML · JSON · Dart

@@ -6,11 +6,27 @@
   <title>Carmen Clemente — Cloud &amp; DevOps Engineer</title>
   <meta name="description" content="Portfolio de Carmen Clemente, Cloud & DevOps Engineer con experiencia en GCP, AWS, Azure, Kubernetes y Terraform.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="theme-color" id="themeColorTag" content="#09090f">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ccleren.github.io/portfolio/">
+  <meta property="og:title" content="Carmen Clemente — Cloud & DevOps Engineer">
+  <meta property="og:description" content="Portfolio de Carmen Clemente, Cloud & DevOps Engineer con experiencia en GCP, AWS, Azure, Kubernetes y Terraform.">
+  <meta property="og:image" content="https://ccleren.github.io/portfolio/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Carmen Clemente — Cloud & DevOps Engineer">
+  <meta name="twitter:description" content="Portfolio de Carmen Clemente, Cloud & DevOps Engineer con experiencia en GCP, AWS, Azure, Kubernetes y Terraform.">
+  <meta name="twitter:image" content="https://ccleren.github.io/portfolio/img/og-image.png">
+  <meta name="theme-color" id="themeColorTag" content="#15171A">
   <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Karma:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -75,14 +91,9 @@
   <section class="hero" id="hero">
     <canvas id="heroCanvas"></canvas>
 
-    <div class="bento-hero">
-
-      <!-- Tarjeta principal: identidad -->
-      <div class="bento-card bento-main">
-        <div class="bento-status">
-          <span class="pulse-dot pulse-dot-sm"></span>
-          READY FOR PRODUCTION
-        </div>
+    <div class="hero-grid">
+      <div>
+        <div class="hero-status"><span class="pulse-dot pulse-dot-sm"></span> <span data-i18n="hero.available">en búsqueda activa</span></div>
         <p class="hero-greeting" data-i18n="hero.greeting">Hola, soy</p>
         <h1 class="hero-name">Carmen Clemente</h1>
         <h2 class="hero-title">
@@ -103,24 +114,21 @@
             <span data-i18n="hero.btn.cv">Descargar CV</span>
           </a>
         </div>
-        <div class="bento-main-footer">
-          <div class="hero-socials">
-            <a href="https://github.com/ccleren" class="social-btn" aria-label="GitHub" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/carmen-clemente-rentero/" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </a>
-            <a href="mailto:cclementerentero@gmail.com" class="social-btn" aria-label="Email">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </a>
-          </div>
-          <span class="bento-location">Málaga · <span data-i18n="hero.remote">Remote</span> · <span class="dash-avail">● <span data-i18n="hero.available">open to work</span></span></span>
+        <p class="hero-loc">Málaga · <span data-i18n="hero.remote">Remote</span></p>
+        <div class="hero-socials">
+          <a href="https://github.com/ccleren" class="social-btn" aria-label="GitHub" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/carmen-clemente-rentero/" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="mailto:cclementerentero@gmail.com" class="social-btn" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
         </div>
       </div>
 
-      <!-- Tarjeta terminal -->
-      <div class="bento-card bento-term">
+      <aside class="hero-aside">
         <div class="terminal">
           <div class="terminal-bar">
             <span class="dot dot-r"></span>
@@ -136,26 +144,26 @@
             <div id="tOutput"></div>
           </div>
         </div>
-      </div>
+      </aside>
+    </div>
 
-      <!-- Stats: 4 tarjetas mini, fila 2 -->
-      <div class="bento-card bento-stat">
+    <div class="hero-stats">
+      <div class="hstat">
         <span class="stat-val" data-target="4" data-suffix="+">4+</span>
         <span class="stat-lbl" data-i18n="about.stat.years">Años de experiencia</span>
       </div>
-      <div class="bento-card bento-stat">
+      <div class="hstat">
         <span class="stat-val" data-target="30" data-suffix="M+">30M+</span>
         <span class="stat-lbl" data-i18n="about.stat.clients">Clientes en producción</span>
       </div>
-      <div class="bento-card bento-stat">
+      <div class="hstat">
         <span class="stat-val" data-target="3" data-suffix="">3</span>
         <span class="stat-lbl" data-i18n="about.stat.clouds">Cloud providers</span>
       </div>
-      <div class="bento-card bento-stat">
+      <div class="hstat">
         <span class="stat-val" data-target="8" data-suffix="+">8+</span>
         <span class="stat-lbl" data-i18n="about.stat.certs">Certificaciones</span>
       </div>
-
     </div>
 
     <a href="#about" class="scroll-hint">
@@ -210,7 +218,7 @@
       <div class="skills-grid">
 
         <div class="skill-card">
-          <div class="skill-cat" data-i18n="skills.cloud">☁️  Cloud</div>
+          <div class="skill-cat" data-i18n="skills.cloud">Cloud</div>
           <div class="tags">
             <span class="tag tag-gcp">GCP</span>
             <span class="tag tag-aws">AWS</span>
@@ -220,21 +228,25 @@
             <span class="tag">EC2</span>
             <span class="tag">S3</span>
             <span class="tag">AWS Organizations</span>
+            <span class="tag">Lambda</span>
+            <span class="tag">Bedrock</span>
           </div>
         </div>
 
         <div class="skill-card">
-          <div class="skill-cat" data-i18n="skills.containers">🐳  Contenedores &amp; Orquestación</div>
+          <div class="skill-cat" data-i18n="skills.containers">Contenedores &amp; Orquestación</div>
           <div class="tags">
             <span class="tag tag-k8s">Kubernetes</span>
             <span class="tag">Docker</span>
             <span class="tag">GKE</span>
+            <span class="tag">EKS</span>
+            <span class="tag">ECS · Fargate</span>
             <span class="tag">Helm</span>
           </div>
         </div>
 
         <div class="skill-card">
-          <div class="skill-cat" data-i18n="skills.iac">🏗️  IaC &amp; Automatización</div>
+          <div class="skill-cat" data-i18n="skills.iac">IaC &amp; Automatización</div>
           <div class="tags">
             <span class="tag tag-tf">Terraform</span>
             <span class="tag">Ansible</span>
@@ -245,7 +257,7 @@
         </div>
 
         <div class="skill-card">
-          <div class="skill-cat" data-i18n="skills.cicd">🔄  CI/CD</div>
+          <div class="skill-cat" data-i18n="skills.cicd">CI/CD</div>
           <div class="tags">
             <span class="tag">Jenkins</span>
             <span class="tag">GitHub Actions</span>
@@ -254,24 +266,28 @@
         </div>
 
         <div class="skill-card">
-          <div class="skill-cat" data-i18n="skills.observability">📊  Observabilidad</div>
+          <div class="skill-cat" data-i18n="skills.observability">Observabilidad</div>
           <div class="tags">
             <span class="tag">Cloud Logging</span>
+            <span class="tag">Prometheus</span>
+            <span class="tag">Grafana</span>
+            <span class="tag">CloudWatch</span>
             <span class="tag" data-i18n="skills.tag.logs">Trazas y logs</span>
             <span class="tag" data-i18n="skills.tag.alerts">Alarmas</span>
           </div>
         </div>
 
         <div class="skill-card">
-          <div class="skill-cat" data-i18n="skills.db">🗄️  Bases de Datos</div>
+          <div class="skill-cat" data-i18n="skills.db">Bases de Datos</div>
           <div class="tags">
             <span class="tag">PostgreSQL</span>
             <span class="tag">Oracle PL/SQL</span>
+            <span class="tag">MongoDB</span>
           </div>
         </div>
 
         <div class="skill-card">
-          <div class="skill-cat" data-i18n="skills.systems">📋  Sistemas &amp; ITSM</div>
+          <div class="skill-cat" data-i18n="skills.systems">Sistemas &amp; ITSM</div>
           <div class="tags">
             <span class="tag">Linux</span>
             <span class="tag">Windows</span>
@@ -284,7 +300,7 @@
         </div>
 
         <div class="skill-card">
-          <div class="skill-cat" data-i18n="skills.dev">💻  Lenguajes</div>
+          <div class="skill-cat" data-i18n="skills.dev">Lenguajes</div>
           <div class="tags">
             <span class="tag">PHP</span>
             <span class="tag">Python</span>
@@ -370,7 +386,7 @@
       <div class="edu-grid">
 
         <div class="edu-card fade-in">
-          <div class="edu-year" data-i18n="edu.1.year">2025 – hoy</div>
+          <div class="edu-year" data-i18n="edu.1.year">2026</div>
           <div class="edu-body">
             <h3 class="edu-title" data-i18n-html="edu.1.title">Bootcamp Cloud Computing &amp; DevOps</h3>
             <p class="edu-school">Blockstellar</p>
@@ -415,7 +431,112 @@
       <div class="bento-projects">
         <div class="masonry-col">
 
-        <article class="project-card fade-in">
+        <article class="project-card acc-green fade-in">
+          <div class="proj-header">
+            <p class="proj-cat">OBSERVABILITY</p>
+            <div class="proj-links">
+              <a href="https://github.com/ccleren/spotter" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="proj-status" data-repo="ccleren/spotter">
+            <span class="pulse-dot"></span>
+            <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
+          </div>
+          <h3 class="proj-title" data-i18n="proj.6.title">Spotter: detector de caídas masivas</h3>
+          <p class="proj-desc" data-i18n="proj.6.desc">Cuando cae la fibra en un barrio, soporte recibe decenas de incidencias sueltas y tarda en ver que es una avería masiva. En mi proyecto final del bootcamp construí Spotter: una API en FastAPI con PostgreSQL desplegada en Amazon EKS con Terraform, donde Prometheus detecta 15 o más incidencias del mismo servicio y zona en 10 minutos, Grafana marca la zona en rojo y Alertmanager avisa por correo con Amazon SES. Cada incidencia se clasifica con IA (Amazon Bedrock) por categoría y prioridad, con permisos mínimos mediante EKS Pod Identity y 32 tests en CI contra un PostgreSQL real.</p>
+          <pre class="proj-diagram" data-i18n="proj.6.diagram">Incidencias
+   │
+   ▼
+API FastAPI  (EKS · 2 réplicas)
+   ├─► PostgreSQL  (StatefulSet · EBS)
+   ├─► Bedrock     (categoría + prioridad)
+   └─► /metrics ─► Prometheus  (≥15 en 10 min)
+                      ├─► Grafana       (zona en rojo)
+                      └─► Alertmanager  (correo · SES)
+        ↑ Terraform · Pod Identity · GitHub Actions</pre>
+          <div class="tags mt-auto">
+            <span class="tag tag-k8s">Amazon EKS</span>
+            <span class="tag tag-tf">Terraform</span>
+            <span class="tag">Prometheus</span>
+            <span class="tag">Grafana</span>
+            <span class="tag tag-aws">Bedrock</span>
+            <span class="tag">FastAPI</span>
+          </div>
+        </article>
+
+        <article class="project-card acc-amber fade-in">
+          <div class="proj-header">
+            <p class="proj-cat">SERVERLESS</p>
+            <div class="proj-links">
+              <a href="https://github.com/ccleren/aws-rekognition-serverless" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="proj-status" data-repo="ccleren/aws-rekognition-serverless">
+            <span class="pulse-dot"></span>
+            <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
+          </div>
+          <h3 class="proj-title" data-i18n="proj.8.title">Vision Lab: Rekognition serverless</h3>
+          <p class="proj-desc" data-i18n="proj.8.desc">Analizar imágenes y vídeos no debería obligar a mantener servidores encendidos. Diseñé Vision Lab, una arquitectura serverless orientada a eventos: el archivo entra por API Gateway, una Lambda lo valida por su firma real y lo guarda en S3, y el evento de S3 dispara el análisis con Amazon Rekognition — síncrono para imagen y asíncrono con SNS para vídeo. Todo en Terraform modular, con CloudFront + OAC delante de buckets privados, CSP estricta, un rol IAM por función, borrado automático de los datos a las 24 h y CI/CD con aprobación manual antes del apply a través de GitHub Actions con OIDC.</p>
+          <pre class="proj-diagram" data-i18n="proj.8.diagram">Navegador ─► CloudFront ─► S3 privado  (web · OAC)
+    │
+    │ POST /upload
+    ▼
+API Gateway ─► Lambda Upload ─► S3 input/
+                                   │ evento S3
+                                   ▼
+                     Lambda Process ─► Rekognition
+                       ├─ imagen → output/  (síncrono)
+                       └─ vídeo  → SNS ─► Lambda Video Result
+        ↑ Terraform · OIDC · datos borrados a las 24 h</pre>
+          <div class="tags mt-auto">
+            <span class="tag tag-aws">Lambda</span>
+            <span class="tag">Rekognition</span>
+            <span class="tag">API Gateway</span>
+            <span class="tag">CloudFront</span>
+            <span class="tag tag-tf">Terraform</span>
+            <span class="tag">Python</span>
+          </div>
+        </article>
+
+        <article class="project-card acc-coral fade-in">
+          <div class="proj-header">
+            <p class="proj-cat">CONTAINERS</p>
+            <div class="proj-links">
+              <a href="https://github.com/ccleren/docker-ecs-fargate-ec2" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="proj-status" data-repo="ccleren/docker-ecs-fargate-ec2">
+            <span class="pulse-dot"></span>
+            <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
+          </div>
+          <h3 class="proj-title" data-i18n="proj.10.title">CloudPulse: ECS con EC2 + Fargate</h3>
+          <p class="proj-desc" data-i18n="proj.10.desc">Elegir entre EC2 y Fargate no tiene por qué ser todo o nada. En CloudPulse combiné ambos en un mismo clúster de Amazon ECS: dos microservicios sobre EC2 con Capacity Provider y Auto Scaling Group y un tercero sobre Fargate, detrás de un ALB con HTTPS que enruta por path. El autoescalado funciona a dos niveles — tareas según las peticiones al ALB y capacidad EC2 con Managed Scaling — y la observabilidad va con CloudWatch Container Insights y alarmas. Todo en 10 módulos de Terraform, desplegado por GitHub Actions con OIDC: ningún paso manual en la consola.</p>
+          <pre class="proj-diagram" data-i18n="proj.10.diagram">Route 53 ─► ALB  (HTTPS · path-based routing)
+              ├─ /         ─► web     (EC2)
+              ├─ /status*  ─► status  (EC2)
+              └─ /docs*    ─► docs    (Fargate)
+                    │
+         Cluster ECS  (subredes privadas)
+           ├─ autoescalado por servicio + Managed Scaling
+           └─ ECR (scanOnPush) · CloudWatch Container Insights
+        ↑ 10 módulos Terraform · GitHub Actions (OIDC)</pre>
+          <div class="tags mt-auto">
+            <span class="tag tag-aws">ECS · Fargate</span>
+            <span class="tag tag-tf">Terraform</span>
+            <span class="tag">Docker</span>
+            <span class="tag">ALB</span>
+            <span class="tag">CloudWatch</span>
+            <span class="tag">GitHub Actions</span>
+          </div>
+        </article>
+
+        <article class="project-card acc-blue fade-in">
           <div class="proj-header">
             <p class="proj-cat">HOSTING</p>
             <div class="proj-links">
@@ -441,7 +562,6 @@ CloudFront  (CDN · HTTPS · OAC)
    ▼
 S3 privado  (build de Angular)
         ↑ ACM (SSL) · GitHub Actions (OIDC, sin claves)</pre>
-          <button class="diagram-link" type="button" data-img="img/Angular_AWS_Static_Hosting.webp" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
           <div class="tags mt-auto">
             <span class="tag">Angular</span>
             <span class="tag tag-aws">AWS</span>
@@ -451,7 +571,7 @@ S3 privado  (build de Angular)
           </div>
         </article>
 
-        <article class="project-card fade-in">
+        <article class="project-card acc-amber fade-in">
           <div class="proj-header">
             <p class="proj-cat">AUTOMATION</p>
             <div class="proj-links">
@@ -474,7 +594,6 @@ Jenkins  (clone → deploy → copia PHP → carga SQL → composer)
         ▼
 Docker Compose  (Apache · MySQL · phpMyAdmin)
         ↑ mismo proceso en cada merge a main</pre>
-          <button class="diagram-link" type="button" data-img="img/Tienda_Jenkins_Docker.webp" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
           <div class="tags mt-auto">
             <span class="tag">Jenkins</span>
             <span class="tag">Docker</span>
@@ -484,40 +603,73 @@ Docker Compose  (Apache · MySQL · phpMyAdmin)
           </div>
         </article>
 
-        <article class="project-card fade-in">
+        </div>
+        <div class="masonry-col">
+
+        <article class="project-card acc-violet fade-in">
           <div class="proj-header">
-            <p class="proj-cat">APPLICATION</p>
+            <p class="proj-cat">GENAI · RAG</p>
             <div class="proj-links">
-              <a href="https://github.com/ccleren/reserva_salas_app" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
+              <a href="https://github.com/ccleren/bedrock-rag-sommelier" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
               </a>
             </div>
           </div>
-          <div class="proj-status" data-repo="ccleren/reserva_salas_app">
+          <div class="proj-status" data-repo="ccleren/bedrock-rag-sommelier">
             <span class="pulse-dot"></span>
             <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
           </div>
-          <h3 class="proj-title" data-i18n="proj.4.title">Reserva de Salas</h3>
-          <p class="proj-desc" data-i18n="proj.4.desc">La gestión manual de salas generaba solapamientos y nadie tenía visibilidad real de la disponibilidad. Desarrollé una aplicación móvil en Flutter conectada a Firebase Firestore, con listado de salas disponibles, gestión de reservas y una pantalla de login. La integración con Firebase Auth, Google y Facebook Sign-In (ya añadidas como dependencia) y la detección automática de solapamientos siguen en el roadmap.</p>
-          <pre class="proj-diagram" data-i18n="proj.4.diagram">Flutter app (Dart)
-        │
-        ▼
-   Firebase Firestore
-        │
-        ↓ listado de salas · gestión de reservas en la nube</pre>
-          <button class="diagram-link" type="button" data-img="img/Reserva_Salas_Flutter_Firebase.webp" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
+          <h3 class="proj-title" data-i18n="proj.7.title">Envero: sumiller virtual con RAG</h3>
+          <p class="proj-desc" data-i18n="proj.7.desc">Un chatbot genérico sobre una tienda se inventa productos y precios. Monté Envero, un sumiller virtual para una tienda de vinos ficticia con RAG sobre Amazon Bedrock Knowledge Bases y S3 Vectors (Titan Embeddings V2 + Nova 2 Lite): solo recomienda vinos del catálogo, con su precio exacto, y cita la fuente de cada respuesta. La IA vive en AWS con Terraform modular y la app corre en Docker Compose (FastAPI + nginx) sin una sola clave estática: la API asume un rol de mínimo privilegio y GitHub Actions entra por OIDC. Con CSP estricta, rate limit por IP, AWS Budgets y 42 tests con pytest.</p>
+          <pre class="proj-diagram" data-i18n="proj.7.diagram">Navegador ─► nginx ─► FastAPI  (Docker Compose)
+                        │  AssumeRole · sin claves
+                        ├─► Retrieve ×2 ─► Knowledge Base
+                        │                   └─ S3 Vectors · Titan V2
+                        └─► Converse ─► Nova 2 Lite
+                                         │
+                                         ▼
+                        respuesta + vinos + fuentes
+        ↑ Terraform · ingesta automática · OIDC</pre>
           <div class="tags mt-auto">
-            <span class="tag">Flutter</span>
-            <span class="tag">Firebase</span>
-            <span class="tag">Firestore</span>
-            <span class="tag">Dart</span>
+            <span class="tag tag-aws">Amazon Bedrock</span>
+            <span class="tag">RAG</span>
+            <span class="tag tag-tf">Terraform</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Docker</span>
+            <span class="tag">GitHub Actions</span>
           </div>
         </article>
 
-        </div>
-        <div class="masonry-col">
+        <article class="project-card acc-blue fade-in">
+          <div class="proj-header">
+            <p class="proj-cat">KUBERNETES</p>
+            <div class="proj-links">
+              <a href="https://github.com/ccleren/kubernetes-eks" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="proj-status" data-repo="ccleren/kubernetes-eks">
+            <span class="pulse-dot"></span>
+            <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
+          </div>
+          <h3 class="proj-title" data-i18n="proj.9.title">Pokedex en Amazon EKS</h3>
+          <p class="proj-desc" data-i18n="proj.9.desc">La primera versión de esta app se desplegaba a mano con eksctl y kubectl, con contraseñas en texto plano y sin persistencia real. La rehíce bien: tres servicios en contenedores (Angular, Node.js y .NET) más MongoDB, orquestados en Amazon EKS dentro de una VPC propia, con un único ALB creado por un Ingress que enruta por path, volúmenes EBS para los datos y Secrets de Kubernetes. Toda la infraestructura y los manifiestos salen de un solo terraform apply, el CI/CD se autentica por OIDC y la API .NET envía emails con SES sin ninguna clave gracias a IRSA.</p>
+          <pre class="proj-diagram" data-i18n="proj.9.diagram">Route 53 ─► ALB  (Ingress · HTTPS)
+              ├─ /           ─► webapp   (Angular)
+              ├─ /api/node*  ─► apinode  (Node.js) ─► MongoDB (EBS)
+              └─ /api/net*   ─► apinet   (.NET)    ─► SES (IRSA)
+        ↑ VPC propia · EKS · Terraform + GitHub Actions (OIDC)</pre>
+          <div class="tags mt-auto">
+            <span class="tag tag-k8s">Kubernetes</span>
+            <span class="tag tag-aws">EKS</span>
+            <span class="tag tag-tf">Terraform</span>
+            <span class="tag">Docker</span>
+            <span class="tag">MongoDB</span>
+          </div>
+        </article>
 
-        <article class="project-card fade-in">
+        <article class="project-card acc-violet fade-in">
           <div class="proj-header">
             <p class="proj-cat">INFRASTRUCTURE</p>
             <div class="proj-links">
@@ -538,7 +690,6 @@ Docker Compose  (Apache · MySQL · phpMyAdmin)
 ├── Dev Account       (VPC · IAM · sandbox)
 └── Prod Account      (VPC · IAM · SCPs enforced)
          ↑ todo provisionado con Terraform</pre>
-          <button class="diagram-link" type="button" data-img="img/AWS_Organizations_Landing_Zone.webp" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
           <div class="tags mt-auto">
             <span class="tag tag-aws">AWS Organizations</span>
             <span class="tag tag-tf">Terraform</span>
@@ -548,7 +699,7 @@ Docker Compose  (Apache · MySQL · phpMyAdmin)
           </div>
         </article>
 
-        <article class="project-card fade-in">
+        <article class="project-card acc-coral fade-in">
           <div class="proj-header">
             <p class="proj-cat">NETWORKING</p>
             <div class="proj-links">
@@ -572,12 +723,40 @@ Docker Compose  (Apache · MySQL · phpMyAdmin)
    ▼         ▼
 Apache 1   Apache 2
         ↑ nodo caído → tráfico redirigido en segundos</pre>
-          <button class="diagram-link" type="button" data-img="img/HAProxy_Apache_Docker.webp" data-i18n="proj.viewDiagram">Ver diagrama completo →</button>
           <div class="tags mt-auto">
             <span class="tag">HAProxy</span>
             <span class="tag">Apache</span>
             <span class="tag">Docker</span>
             <span class="tag">HA</span>
+          </div>
+        </article>
+
+        <article class="project-card acc-green fade-in">
+          <div class="proj-header">
+            <p class="proj-cat">APPLICATION</p>
+            <div class="proj-links">
+              <a href="https://github.com/ccleren/reserva_salas_app" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="proj-status" data-repo="ccleren/reserva_salas_app">
+            <span class="pulse-dot"></span>
+            <span class="proj-status-label" data-i18n="proj.status.active">ACTIVO</span>
+          </div>
+          <h3 class="proj-title" data-i18n="proj.4.title">Reserva de Salas</h3>
+          <p class="proj-desc" data-i18n="proj.4.desc">La gestión manual de salas generaba solapamientos y nadie tenía visibilidad real de la disponibilidad. Desarrollé una aplicación móvil en Flutter conectada a Firebase Firestore, con listado de salas disponibles, gestión de reservas y una pantalla de login. La integración con Firebase Auth, Google y Facebook Sign-In (ya añadidas como dependencia) y la detección automática de solapamientos siguen en el roadmap.</p>
+          <pre class="proj-diagram" data-i18n="proj.4.diagram">Flutter app (Dart)
+        │
+        ▼
+   Firebase Firestore
+        │
+        ↓ listado de salas · gestión de reservas en la nube</pre>
+          <div class="tags mt-auto">
+            <span class="tag">Flutter</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Firestore</span>
+            <span class="tag">Dart</span>
           </div>
         </article>
 
@@ -598,7 +777,7 @@ Apache 1   Apache 2
         <!-- Grupo 1: Cloud & Infrastructure -->
         <div class="cert-group">
           <div class="cert-group-hd">
-            <span class="cert-group-label" data-i18n-html="certs.group.cloud">☁️ &nbsp;Cloud &amp; Infrastructure</span>
+            <span class="cert-group-label" data-i18n-html="certs.group.cloud">Cloud &amp; Infrastructure</span>
             <span class="cert-group-line"></span>
           </div>
           <div class="certs-grid">
@@ -636,7 +815,7 @@ Apache 1   Apache 2
         <!-- Grupo 2: DevOps & Automatización -->
         <div class="cert-group">
           <div class="cert-group-hd">
-            <span class="cert-group-label" data-i18n-html="certs.group.devops">⚙️ &nbsp;DevOps &amp; Automatización</span>
+            <span class="cert-group-label" data-i18n-html="certs.group.devops">DevOps &amp; Automatización</span>
             <span class="cert-group-line"></span>
           </div>
           <div class="certs-grid">
@@ -665,7 +844,7 @@ Apache 1   Apache 2
         <!-- Grupo 3: Desarrollo & Datos -->
         <div class="cert-group">
           <div class="cert-group-hd">
-            <span class="cert-group-label" data-i18n-html="certs.group.dev">💻 &nbsp;Desarrollo &amp; Datos</span>
+            <span class="cert-group-label" data-i18n-html="certs.group.dev">Desarrollo &amp; Datos</span>
             <span class="cert-group-line"></span>
           </div>
           <div class="certs-grid">
@@ -770,6 +949,12 @@ Apache 1   Apache 2
       </p>
     </div>
   </footer>
+
+  <!-- ─── TO TOP ───────────────────────────────────── -->
+  <button class="to-top" id="toTop" type="button" aria-label="Volver arriba">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+    <span class="sr-only" data-i18n="toTop.label">Volver arriba</span>
+  </button>
 
   <!-- ─── COMMAND PALETTE ──────────────────────────── -->
   <div class="cmdk" id="cmdk" hidden>
