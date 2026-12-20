@@ -45,7 +45,7 @@ function initCanvas() {
       d.a += (d.target - d.a) * d.speed;
       ctx.beginPath();
       ctx.arc(d.x, d.y, 1.2, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(46,90,168,${d.a})`;
+      ctx.fillStyle = `rgba(240,163,10,${d.a})`;
       ctx.fill();
     });
     raf = requestAnimationFrame(frame);
@@ -233,7 +233,7 @@ function initCounters() {
 // ============================================================
 // Theme toggle
 // ============================================================
-const THEME_COLORS = { dark: '#15171A', light: '#F3F3EE' };
+const THEME_COLORS = { dark: '#09090f', light: '#f3f3f9' };
 
 function syncThemeColorTag(theme) {
   document.getElementById('themeColorTag')?.setAttribute('content', THEME_COLORS[theme]);
@@ -296,16 +296,6 @@ function initForm() {
 // ============================================================
 // Skill bars — animate on scroll into view
 // ============================================================
-function initToTop() {
-  const btn = document.getElementById('toTop');
-  if (!btn) return;
-  const THRESHOLD = () => Math.max(window.innerHeight * 0.6, 400);
-  const toggle = () => btn.classList.toggle('is-visible', window.scrollY > THRESHOLD());
-  window.addEventListener('scroll', toggle, { passive: true });
-  toggle();
-  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-}
-
 function initSkillBars() {
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -321,7 +311,7 @@ function initSkillBars() {
 // Hero terminal → opens the interactive command palette
 // ============================================================
 function initHeroTerminalLink() {
-  const term = document.querySelector('.hero-aside .terminal');
+  const term = document.querySelector('.bento-term .terminal');
   term?.addEventListener('click', () => {
     document.getElementById('cmdkTrigger')?.click();
   });
@@ -507,6 +497,65 @@ function initDiagramLightbox() {
 }
 
 // ============================================================
+// Project status — live from GitHub API
+// Classifies each project as active / stable / archived based on
+// the repo's `archived` flag and how long ago it was last pushed to.
+// Cached in localStorage to stay well under GitHub's unauth rate limit.
+// ============================================================
+const GH_STATUS_TTL_MS   = 60 * 60 * 1000; // 1h
+const GH_ACTIVE_WINDOW_D = 60;              // days since last push to count as "active"
+
+async function fetchRepoStatus(repo) {
+  const cacheKey = `gh-status:${repo}`;
+  const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+  if (cached && Date.now() - cached.ts < GH_STATUS_TTL_MS) return cached.data;
+
+  const res = await fetch(`https://api.github.com/repos/${repo}`);
+  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+  const json = await res.json();
+  const data = { archived: json.archived, pushedAt: json.pushed_at };
+  localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data }));
+  return data;
+}
+
+function classifyRepoStatus({ archived, pushedAt }) {
+  if (archived) return 'archived';
+  const days = (Date.now() - new Date(pushedAt).getTime()) / 86400000;
+  return days <= GH_ACTIVE_WINDOW_D ? 'active' : 'stable';
+}
+
+function renderProjectStatus(el) {
+  const status = el.dataset.ghStatus;
+  if (!status) return;
+  el.classList.toggle('is-stable', status === 'stable');
+  el.classList.toggle('is-archived', status === 'archived');
+  const label = el.querySelector('.proj-status-label');
+  if (label) label.textContent = window.t?.(`proj.status.${status}`) ?? label.textContent;
+}
+
+function renderAllProjectStatuses() {
+  document.querySelectorAll('.proj-status[data-gh-status]').forEach(renderProjectStatus);
+}
+window.renderAllProjectStatuses = renderAllProjectStatuses;
+
+async function initProjectStatus() {
+  const nodes = document.querySelectorAll('.proj-status[data-repo]');
+  await Promise.all([...nodes].map(async el => {
+    try {
+      const data = await fetchRepoStatus(el.dataset.repo);
+      const status = classifyRepoStatus(data);
+      el.dataset.ghStatus = status;
+      const dot = el.querySelector('.pulse-dot');
+      dot.classList.toggle('dot-stable', status === 'stable');
+      dot.classList.toggle('dot-archived', status === 'archived');
+      renderProjectStatus(el);
+    } catch {
+      // Rate-limited or offline: leave the static fallback already in the HTML.
+    }
+  }));
+}
+
+// ============================================================
 // Boot
 // ============================================================
 document.addEventListener('DOMContentLoaded', () => {
@@ -517,10 +566,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initForm();
   initSkillBars();
-  initToTop();
   initHeroTerminalLink();
   initCommandPalette();
   initDiagramLightbox();
+  initProjectStatus();
   runTerminal();
   rotateRole();
 });
