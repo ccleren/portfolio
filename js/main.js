@@ -88,17 +88,17 @@ const SEQUENCES = [
     ]
   },
   {
-    cmd: 'cat s3://masorange-subs/metrics.json | jq .today',
+    cmd: 'curl -s spotter.local/masivas | jq .masivas',
     lines: [
-      { t: '{ "tickets_resolved": 47,',        c: 't-out' },
-      { t: '  "avg_resolution_min": 18,',       c: 't-out' },
-      { t: '  "reopen_rate_delta": "-32%" }',   c: 't-ok'  },
+      { t: '[{ "codigo_postal": "28005",',      c: 't-out' },
+      { t: '   "tipo": "fibra", "incidencias": 30 }]', c: 't-out' },
+      { t: '⚠ CaidaMasiva → alerta enviada por SES', c: 't-ok'  },
     ]
   },
   {
     cmd: 'az account show --query name',
     lines: [
-      { t: '"MasOrange-Production"', c: 't-ok'  },
+      { t: '"lab-sandbox"',          c: 't-ok'  },
       { t: '> AZ-900 certified',     c: 't-inf' },
     ]
   },
@@ -277,19 +277,45 @@ function updateThemeIcon(theme) {
 function initForm() {
   const form = document.getElementById('contactForm');
   if (!form) return;
+  const TO = 'cclementerentero@gmail.com';
+  // To send without leaving the page, put a Formspree endpoint in the
+  // form's data-endpoint attribute (https://formspree.io/f/xxxx).
+  const endpoint = form.dataset.endpoint;
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const btn  = form.querySelector('button[type="submit"]');
     const span = btn.querySelector('[data-i18n]');
-    const orig = span ? span.textContent : btn.innerHTML;
-    if (span) span.textContent = (window.t?.('contact.form.sent')) || '✓ Mensaje enviado';
-    else btn.innerHTML = '✓ Enviado';
+    const orig = span.textContent;
+    const show = (key, fallback) => { span.textContent = window.t?.(key) || fallback; };
+    const data = Object.fromEntries(new FormData(form));
     btn.disabled = true;
-    await sleep(3000);
-    if (span) span.textContent = orig;
-    else btn.innerHTML = orig;
+
+    if (endpoint) {
+      show('contact.form.sending', 'Enviando…');
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form),
+        });
+        if (!res.ok) throw new Error(res.status);
+        show('contact.form.sent', '✓ Mensaje enviado');
+        form.reset();
+      } catch {
+        show('contact.form.error', 'No se pudo enviar. Escríbeme a ' + TO);
+      }
+    } else {
+      // No backend: open the visitor's email app with the message ready
+      const subject = `Portfolio — ${data.name}`;
+      const body = `${data.message}\n\n— ${data.name} (${data.email})`;
+      window.location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      show('contact.form.opening', 'Abriendo tu correo…');
+    }
+
+    await sleep(4000);
+    span.textContent = orig;
     btn.disabled = false;
-    form.reset();
   });
 }
 

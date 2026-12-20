@@ -113,6 +113,9 @@ const TRANSLATIONS = {
     'contact.form.msg.ph':  'Cuéntame sobre la oportunidad...',
     'contact.form.submit':  'Enviar mensaje',
     'contact.form.sent':    '✓ Mensaje enviado',
+    'contact.form.sending': 'Enviando…',
+    'contact.form.opening': 'Abriendo tu correo…',
+    'contact.form.error':   'No se pudo enviar. Escríbeme a cclementerentero@gmail.com',
 
     'footer.copy': 'Diseñado y construido por',
 
@@ -259,6 +262,9 @@ const TRANSLATIONS = {
     'contact.form.msg.ph':  'Tell me about the opportunity...',
     'contact.form.submit':  'Send message',
     'contact.form.sent':    '✓ Message sent',
+    'contact.form.sending': 'Sending…',
+    'contact.form.opening': 'Opening your email app…',
+    'contact.form.error':   'Could not send it. Email me at cclementerentero@gmail.com',
 
     'footer.copy': 'Designed and built by',
 
